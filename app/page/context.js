@@ -1,7 +1,7 @@
 // Your context: names, nicknames and jokes. It can be shared as a small file.
 import { change, Problem } from "../core/keep.js";
 import { addPack, clean, EMPTY_PACK, LIMITS, readPackFile, setWord, writePackFile } from "../core/pack.js";
-import { button, closeDialog, field, h, note, openDialog, section, toggle } from "./parts.js";
+import { button, closeDialog, field, h, note, openDialog, saveFile, section, toggle } from "./parts.js";
 import { app } from "./app.js";
 
 const changePack = how => change("pack", EMPTY_PACK, how).then(app.refresh);
@@ -32,12 +32,7 @@ const editAbout = pack => openDialog("What is this about?", h("div.stack",
 "Save", form => changePack(old => ({ ...old, name: clean(form.name.value, LIMITS.name) || old.name, about: clean(form.about.value, LIMITS.about) })));
 
 // ---------- packs as files ----------
-function savePack(pack) {
-  const file = URL.createObjectURL(new Blob([writePackFile(pack)], { type: "application/json" }));
-  const name = pack.name.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").toLowerCase() || "context";
-  h("a", { href: file, download: `${name}.glosscue.json` }).click();
-  setTimeout(() => URL.revokeObjectURL(file), 10_000);
-}
+const savePack = pack => saveFile(pack.name, ".glosscue.json", "application/json", writePackFile(pack));
 
 /** Shows what is in a file before anything of it is used. */
 function openPack() {

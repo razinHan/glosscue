@@ -13,7 +13,7 @@ People may speak any language, or several.
 Write every start and end as MM:SS.s (for example 04:20.5), counted from the beginning of the full video.
 
 There are two kinds of words to subtitle:
-1. What people say.
+1. What people say, in every language, also in {target}.
 2. Text printed on the picture (captions, labels, signs, jokes).
 
 Rules:
@@ -22,7 +22,9 @@ Rules:
 - Speech that is not printed: source "speech". Listen for this carefully.
 - Printed text that nobody says out loud: source "screen". Listen before you choose this.
 - "original" is what was said or printed, in its own language. "translation" is the {target}.
-- Speech that is already in {target}: write down what is said. Printed text that is already in {target}: leave it out.
+- Everything that is said gets a line. If somebody says something in {target}, even one word, write it down as it is said.
+  Never skip it because it needs no translation. A sentence that mixes languages is one line with all of its words.
+- Printed text that is already in {target}: leave it out, unless somebody says it. Then it is "both".
 - "start" is the moment the words are first heard or first appear. Never earlier.
 - Lines of the same kind must not overlap in time.
 - Keep a sentence together. Do not make a separate line for one or two words of it.

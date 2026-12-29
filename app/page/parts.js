@@ -84,6 +84,13 @@ export function menu(label, choices) {
 const closeMenus = () => document.querySelectorAll(".menu > div").forEach(box => { box.hidden = true; });
 document.addEventListener("click", closeMenus);
 
+/** Gives the person a file. */
+export function saveFile(name, ending, type, text) {
+  const file = URL.createObjectURL(new Blob([text], { type }));
+  h("a", { href: file, download: (name.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 80) || "glosscue") + ending }).click();
+  setTimeout(() => URL.revokeObjectURL(file), 10_000);
+}
+
 export const youTube = id => `https://www.youtube.com/watch?v=${id}`;
 /** The picture of a video. With a link, it is something to press. */
 export function picture(video, href = "", label = "") {

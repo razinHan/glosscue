@@ -4,6 +4,10 @@
 
 **Good English subs for YouTube videos and lives that have none. You tell it the names, nicknames and inside jokes, and it uses them.**
 
+![The extension at work: a word in the context, making subs, and subs on a video](docs/showcase.gif)
+
+*The real extension on a cartoon that was drawn for this page. The example subs were written by hand, so this shows how the app works and not how good the AI is. Measured results are next on the list.*
+
 Many subtitle tools translate word by word and get every name wrong. Glosscue does four things differently:
 
 1. **Context.** You keep a small list of names, nicknames and jokes. Every video and live uses it, and you can share it as a file.
@@ -33,9 +37,13 @@ The subs come in parts of 6 minutes, and you can start watching when the first p
 |---|---|
 | Videos, any spoken language to English | works |
 | Live subs, Korean | works |
-| Live subs, Japanese, Malay, Spanish and others | beta: a sentence can be cut in the wrong place |
-| Context, packs as files, fixing lines, styles, following channels | works |
+| Live subs, Japanese, Malay, Spanish and others | beta, see below |
+| Context, packs as files, fixing lines, styles, following channels, saving subs as .srt | works |
 | Android app, sharing between devices, AI on your own computer | planned |
+
+**Beta** is only about lives, and only about where a sentence is cut. A language loses the word when 10 minutes of real live speech were checked and at least 9 of 10 lines are whole sentences.
+
+Speech that is already in English gets a line too, so nothing is missing when people mix languages.
 
 A free Gemini key allows about 20 requests a day for the best model, as developers report it. One request makes 6 minutes of subs. When it is used up, lighter models go on, and the video says so.
 
@@ -73,6 +81,7 @@ npm test                          # the logic, in a second
 npx playwright install chromium
 npm run test:browser              # website and extension in a real Chrome, with a stand-in for YouTube and Google
 npm run website                   # the website, in dist/website
+node tools/make-showcase.mjs      # the moving picture above (needs ffmpeg)
 ```
 
 The browser tests need no key and no internet. They also attack the app: a context pack that gives the AI orders, code inside names, a website that shows Glosscue inside itself, and a YouTube page that tries to see your key.

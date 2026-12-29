@@ -37,6 +37,9 @@ test("the instructions name the target language and nothing else about the video
   assert.doesNotMatch(other, /English/);
 });
 
+test("speech that is already in the target language gets a line too", () =>
+  assert.match(making.promptFor(0, 360, english, ""), /If somebody says something in English, even one word, write it down/));
+
 test("a context that looks like one of our own marks is not filled in", () =>
   assert.match(making.promptFor(0, 60, english, " {target} {start}"), / \{target\} \{start\}$/));
 

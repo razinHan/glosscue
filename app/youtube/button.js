@@ -41,10 +41,8 @@
       made.append(...inside);
       return made;
     };
-    const star = draw("path", { stroke: "#000", "stroke-width": 7, "stroke-linecap": "round", d: "M32 17v22M22.5 22.5l19 11M41.5 22.5l-19 11" });
-    return draw("svg", { viewBox: "0 0 64 64", "aria-hidden": "true" },
-      draw("mask", { id: "star" }, draw("rect", { width: 64, height: 64, fill: "#fff" }), star),
-      draw("path", { mask: "url(#star)", d: "M18 5h28a13 13 0 0 1 13 13v20a13 13 0 0 1-13 13H31L18.6 60.4A2 2 0 0 1 15 59V50.7A13 13 0 0 1 5 38V18A13 13 0 0 1 18 5Z" }));
+    return draw("svg", { viewBox: "0 0 64 64", "aria-hidden": "true" }, // two quote marks: what was said, and what it means
+      draw("path", { d: "M28 13C14 17 4 26 4 39a12 12 0 1 0 12.5-11.6C18 23 22 19.5 28 17.5Z" }), draw("path", { fill: "#ff8a6b", d: "M59 13C45 17 35 26 35 39a12 12 0 1 0 12.5-11.6C49 23 53 19.5 59 17.5Z" }));
   }
 
   let id = null;        // the video of this page

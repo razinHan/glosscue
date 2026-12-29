@@ -1,5 +1,5 @@
-:root { color-scheme: light dark; --bg: #f0f5f4; --card: #fff; --text: #12201e; --soft: #4d5f5c; --edge: #758b87; --track: #d3e0de; --main: #0b5d57; --on-main: #fff; }
-@media (prefers-color-scheme: dark) { :root { --bg: #111817; --card: #1e2827; --text: #eff4f3; --soft: #aebcb9; --edge: #617773; --track: #2b3836; --main: #5fd6c4; --on-main: #0c1f1d; } }
+:root { color-scheme: light dark; --bg: #f6f3ec; --card: #fffefb; --text: #1d2433; --soft: #5c6070; --edge: #868592; --track: #e3ddd0; --main: #2b3a67; --on-main: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #13161e; --card: #20242f; --text: #f3efe6; --soft: #b9b7bd; --edge: #6a6e80; --track: #2f3442; --main: #f3dfc8; --on-main: #1d2433; } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0 auto; width: 320px; padding: 16px; background: var(--bg); color: var(--text); font: 15px/1.45 "Segoe UI", Roboto, system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px; }

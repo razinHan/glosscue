@@ -31,8 +31,8 @@ export const MODES = [["auto", "Same as device"], ["day", "Day"], ["night", "Nig
 /** App colors. Every one was checked to be readable. */
 export const THEMES = [
   { id: "glosscue", name: "Glosscue",
-    day: { bg: "#f0f5f4", card: "#ffffff", nav: "#ffffff", track: "#d3e0de", text: "#12201e", soft: "#4d5f5c", line: "#d8e3e1", edge: "#758b87", main: "#0b5d57", onMain: "#ffffff" },
-    night: { bg: "#111817", card: "#1e2827", nav: "#182120", track: "#2b3836", text: "#eff4f3", soft: "#aebcb9", line: "#2c3937", edge: "#617773", main: "#5fd6c4", onMain: "#0c1f1d" } },
+    day: { bg: "#f6f3ec", card: "#fffefb", nav: "#fffefb", track: "#e3ddd0", text: "#1d2433", soft: "#5c6070", line: "#e6e0d4", edge: "#868592", main: "#2b3a67", onMain: "#ffffff" },
+    night: { bg: "#13161e", card: "#20242f", nav: "#191d27", track: "#2f3442", text: "#f3efe6", soft: "#b9b7bd", line: "#2f3442", edge: "#6a6e80", main: "#f3dfc8", onMain: "#1d2433" } },
   { id: "pink", name: "Pink",
     day: { bg: "#faf0f3", card: "#ffffff", nav: "#ffffff", track: "#e9d4db", text: "#24161b", soft: "#69545c", line: "#eadbe0", edge: "#987e87", main: "#9d1e60", onMain: "#ffffff" },
     night: { bg: "#1d1316", card: "#302327", nav: "#271b1f", track: "#413036", text: "#f7f1f3", soft: "#c4b4b9", line: "#403036", edge: "#836972", main: "#ffb0ce", onMain: "#240e17" } },

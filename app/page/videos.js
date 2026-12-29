@@ -3,9 +3,10 @@ import { splitVideo, clock, videoId } from "../core/making.js";
 import { inExtension, kept, Problem } from "../core/keep.js";
 import * as maker from "../core/maker.js";
 import { look } from "../core/channels.js";
-import { button, field, h, menu, note, openDialog, picture, section, youTube, choose } from "./parts.js";
+import { button, choose, field, h, menu, note, openDialog, picture, saveFile, section, youTube } from "./parts.js";
 import { addKey } from "./settings.js";
 import { lookUp } from "./tube.js";
+import { toSrt } from "../core/srt.js";
 import { app } from "./app.js";
 
 export const nameOf = video => app.state.titles && video.titleTo || video.title;
@@ -68,11 +69,13 @@ async function check(id) {
 
 const remove = video => openDialog("Remove this video?", h("div.stack", h("p", h("b", nameOf(video))), h("p", "Its subs and your fixes are deleted.")),
   "Remove", () => maker.removeVideo(video.id).then(app.refresh), "danger");
+const saveSubs = async video => saveFile(nameOf(video), ".srt", "text/plain", toSrt(await maker.subsOf(video.id) ?? []));
 const again = video => maker.tryAgain(video.id).then(() => { app.work(); return app.refresh(); });
 
 // ---------- cards ----------
 const dots = video => menu(nameOf(video), [
   ["ready", "incomplete"].includes(video.status) && ["Read and fix the lines", () => { location.hash = `watch/${video.id}`; }],
+  ["ready", "incomplete"].includes(video.status) && ["Save as a file (.srt)", () => saveSubs(video)],
   ["Open in YouTube", () => window.open(youTube(video.id))],
   video.status !== "working" && ["Remove video", () => remove(video), true]]);
 

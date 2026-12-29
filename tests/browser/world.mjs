@@ -51,7 +51,8 @@ function subsFor(body) {
   return [row(6, 200, "both", "준호가 또 태웠어요", "Junho burned it again."), row(8, 200, "screen", "잠시 후", "A moment later"), row(202, 204, "speech", "<img src=x>", "<img src=x onerror=alert(1)>")];
 }
 
-export async function makeWorld() {
+/** scene: another video page and other answers, for the moving picture in the README. */
+export async function makeWorld({ scene = null } = {}) {
   const asked = [];                       // every request to Google: { path, body, key }
   const google = { busy: 0, feed: 503 };  // the tests change how Google and YouTube behave
   const folder = await mkdtemp(join(tmpdir(), "glosscue-"));
@@ -69,7 +70,7 @@ export async function makeWorld() {
     if (hostname === "i.ytimg.com") return send(200, "image/svg+xml", `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#8aa"/></svg>`);
     if (hostname === "www.youtube-nocookie.com") return send(200, "text/html", embedPage(pathname.split("/").at(-1)));
     if (hostname === "www.youtube.com") {
-      if (pathname === "/watch") return send(200, "text/html; charset=utf-8", watchPage(searchParams.get("v")));
+      if (pathname === "/watch") return send(200, "text/html; charset=utf-8", (scene?.page ?? watchPage)(searchParams.get("v")));
       if (pathname === "/feeds/videos.xml") return send(google.feed, "text/xml", google.feed === 200 ? FEED : "");
       if (pathname === "/sound.wav") { // Chrome asks for parts
         const start = Number(request.headers.range?.match(/\d+/)?.[0] ?? 0);
@@ -89,7 +90,8 @@ export async function makeWorld() {
     if (request.method === "GET") return json(200, {});
     if (pathname.endsWith(":streamGenerateContent")) {
       if (google.busy > 0 && pathname.includes("3.8-flash")) { google.busy--; return json(503, { error: { message: "overloaded" } }); }
-      const isTitle = !body.contents[0].parts[0].fileData, answer = isTitle ? ["Kimchi stew day"] : subsFor(body);
+      const isTitle = !body.contents[0].parts[0].fileData, answer = isTitle ? [scene?.title ?? "Kimchi stew day"] : (scene?.subs ?? subsFor)(body);
+      if (scene) await new Promise(done => setTimeout(done, 1500)); // so there is something to see
       return send(200, "text/event-stream", `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(answer) }] }, finishReason: "STOP" }] })}\n\n`, open);
     }
     const phrase = body.contents[0].parts[0].text.split("\n").at(-1);
