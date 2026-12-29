@@ -2,14 +2,14 @@
 import { writeFileSync } from "node:fs";
 import * as style from "../app/core/style.js";
 
-export const FILE = new URL("../android/app/src/main/java/io/github/razinhan/glosscue/StyleList.kt", import.meta.url);
+export const FILE = new URL("../android/app/src/main/java/io/github/razinhan/hintmark/StyleList.kt", import.meta.url);
 const text = value => JSON.stringify(value).replaceAll("$", "\\$");
 const argb = hex => `0xFF${hex.slice(1).toUpperCase()}`;
 const list = (name, rows) => `val ${name} = listOf(\n    ${rows.join(",\n    ")})\n`;
 const look = l => `LineLook(${[l.color, l.font, l.outline, l.back].map(text).join(", ")}, ${l.opacity})`;
 const paint = p => `Paint(${["bg", "nav", "card", "track", "text", "soft", "line", "edge", "main", "onMain"].map(name => argb(p[name])).join(", ")})`;
 
-export const kotlin = () => ["package io.github.razinhan.glosscue\n",
+export const kotlin = () => ["package io.github.razinhan.hintmark\n",
   "// Made by tools/style-to-kotlin.mjs from app/core/style.js. Change it there, not here.\n",
   list("COLORS", style.COLORS.map(c => `Tone(${text(c.id)}, ${text(c.name)}, ${argb(c.hex)})`)),
   list("BACKS", style.BACKS.map(c => `Tone(${text(c.id)}, ${text(c.name)}, ${argb(c.hex)})`)),

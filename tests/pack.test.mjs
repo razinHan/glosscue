@@ -5,13 +5,18 @@ import { addPack, contextFor, EMPTY_PACK, LIMITS, readPackFile, setWord, writePa
 import { promptFor } from "../app/core/making.js";
 import { TARGETS } from "../app/languages/index.js";
 
-const file = more => JSON.stringify({ format: "glosscue-pack", version: 1, name: "Two brothers cook", about: "", names: [["준호", "Junho"]], words: [], ...more });
+const file = more => JSON.stringify({ format: "hintmark-pack", version: 1, name: "Two brothers cook", about: "", names: [["준호", "Junho"]], words: [], ...more });
 
 test("a pack goes out and comes back the same", () => {
   const pack = { ...EMPTY_PACK, name: "Two brothers cook", about: "They tease each other.", names: [["준호", "Junho"]], words: [["국룰", "the unwritten rule"]], waiting: [{ id: "1", from: "a", old: "b", new: "c" }] };
   const { waiting, on, ...rest } = pack;
   assert.deepEqual(readPackFile(writePackFile(pack)), rest);
   assert.doesNotMatch(writePackFile(pack), /waiting/); // your unchecked fixes stay private
+});
+
+test("a file saved under the first name of the app still opens", () => {
+  assert.deepEqual(readPackFile(file({ format: "glosscue-pack" })), readPackFile(file()));
+  assert.match(writePackFile(EMPTY_PACK), /"hintmark-pack"/);
 });
 
 test("files that are no pack are refused", () => {

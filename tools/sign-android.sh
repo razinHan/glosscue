@@ -11,9 +11,10 @@ trap 'rm -f "$key"' EXIT
 printf %s "$ANDROID_KEY" | tr -d '[:space:]' | base64 -d > "$key"
 apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
 mkdir -p dist
-"$apksigner" sign --ks "$key" --ks-type PKCS12 --ks-key-alias glosscue --ks-pass env:ANDROID_KEY_PASSWORD --out "dist/glosscue-$TAG.apk" android/app/build/outputs/apk/release/app-release.apk
-"$apksigner" verify --print-certs "dist/glosscue-$TAG.apk" | tee dist/signature.txt
+# The label inside the key file is still the first name of the app. It is not shown anywhere and can stay.
+"$apksigner" sign --ks "$key" --ks-type PKCS12 --ks-key-alias glosscue --ks-pass env:ANDROID_KEY_PASSWORD --out "dist/hintmark-$TAG.apk" android/app/build/outputs/apk/release/app-release.apk
+"$apksigner" verify --print-certs "dist/hintmark-$TAG.apk" | tee dist/signature.txt
 if grep -qi "android debug" dist/signature.txt; then
   echo "This is still the throwaway signature." && exit 1
 fi
-gh release upload "$TAG" "dist/glosscue-$TAG.apk"
+gh release upload "$TAG" "dist/hintmark-$TAG.apk"

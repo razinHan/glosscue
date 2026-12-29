@@ -1,6 +1,6 @@
 {
   // The website on Cloudflare: only the finished files, no code on a server. Build command: npm run website
-  "name": "glosscue",
+  "name": "hintmark",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist/website" }
 }

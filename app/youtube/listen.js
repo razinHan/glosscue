@@ -4,7 +4,7 @@
   let port = null, sound = null, tap = null, stream = null, track = null, source = null, video = null, wasPlaying = false;
   let level = 0, talked = 0, silent = 0, nothing = 0; // how loud people talk, and how many pieces they talked or were silent
   let rows = [], draft = null;
-  const live = globalThis.glosscueLive = { on: false, state: "off", reserve: false, problem: "", start, stop, lines };
+  const live = globalThis.hintmarkLive = { on: false, state: "off", reserve: false, problem: "", start, stop, lines };
 
   /** Finished phrases stay long enough to read them. At most two rows, and the newest can be a soft draft. */
   function lines() {

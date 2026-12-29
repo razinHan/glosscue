@@ -60,7 +60,7 @@ jobs:
       - name: Test on an Android phone
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         env:
-          ONLY: ${{ inputs.only && format('-Pandroid.testInstrumentationRunnerArguments.class=io.github.razinhan.glosscue.{0}', inputs.only) || '' }}
+          ONLY: ${{ inputs.only && format('-Pandroid.testInstrumentationRunnerArguments.class=io.github.razinhan.hintmark.{0}', inputs.only) || '' }}
         with:
           api-level: 34
           target: google_apis

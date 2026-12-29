@@ -4,7 +4,7 @@ import { Problem } from "./keep.js";
 
 export const EMPTY_PACK = { name: "My words", about: "", on: true, names: [], words: [], waiting: [] };
 export const LIMITS = { file: 200_000, rows: 500, word: 80, about: 300, name: 60 };
-const FORMAT = "glosscue-pack";
+const FORMAT = "hintmark-pack", OLD_FORMAT = "glosscue-pack"; // files saved before the app got its new name
 
 /** One line of plain text: no control characters, no hidden direction marks, no line breaks. */
 export const clean = (text, length) =>
@@ -27,7 +27,7 @@ export function readPackFile(text) {
   if (text.length > LIMITS.file) throw new Problem("This file is too big for a context pack.");
   let data;
   try { data = JSON.parse(text); } catch { throw new Problem("This file is not a context pack."); }
-  if (data?.format !== FORMAT || data.version !== 1) throw new Problem("This file is not a context pack.");
+  if (![FORMAT, OLD_FORMAT].includes(data?.format) || data.version !== 1) throw new Problem("This file is not a context pack.");
   const pack = { name: clean(data.name, LIMITS.name) || "Shared words", about: clean(data.about, LIMITS.about), names: cleanRows(data.names), words: cleanRows(data.words) };
   if (!pack.names.length && !pack.words.length && !pack.about) throw new Problem("This pack is empty.");
   return pack;

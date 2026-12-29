@@ -1,4 +1,4 @@
-// The Glosscue button on the YouTube player, and the small window behind it. It is our own layer on the player and hides
+// The Hintmark button on the YouTube player, and the small window behind it. It is our own layer on the player and hides
 // nothing of it. It lives in a closed shadow root, so scripts of the page can't read it.
 (() => {
   const h = (tag, settings = {}, ...inside) => {
@@ -47,13 +47,13 @@
 
   let id = null;        // the video of this page
   let about = null;     // what YouTube's player says about it
-  let now = null;       // what Glosscue knows about it
+  let now = null;       // what Hintmark knows about it
   let open = false, problem = "", busy = false, asked = 0, drawn = "";
-  const live = globalThis.glosscueLive;
+  const live = globalThis.hintmarkLive;
 
   const host = document.createElement("div"), root = host.attachShadow({ mode: "closed" });
-  host.className = "glosscue";
-  const count = h("span"), button = h("button", { id: "open", title: "Glosscue subs", ariaLabel: "Glosscue subs" }, logo(), count), panel = h("div", { id: "window", hidden: true });
+  host.className = "hintmark";
+  const count = h("span"), button = h("button", { id: "open", title: "Hintmark subs", ariaLabel: "Hintmark subs" }, logo(), count), panel = h("div", { id: "window", hidden: true });
   root.append(h("style", { textContent: LOOK }), button, panel);
   // YouTube would take a click as "pause" and a key as one of its shortcuts.
   for (const name of ["click", "dblclick", "pointerdown", "mousedown", "keydown", "keyup", "keypress"]) host.addEventListener(name, event => event.stopPropagation());
@@ -64,7 +64,7 @@
     busy = true;
     problem = "";
     draw();
-    try { await run(); } catch (error) { problem = chrome.runtime?.id ? error.message : "Glosscue was updated. Reload this page."; }
+    try { await run(); } catch (error) { problem = chrome.runtime?.id ? error.message : "Hintmark was updated. Reload this page."; }
     busy = false;
     await refresh();
     draw(true);
@@ -72,7 +72,7 @@
   const addKey = look => press("Add your Gemini key", () => ask("settings"), look);
 
   // ---------- what this video is ----------
-  document.addEventListener("glosscue-answer", event => {
+  document.addEventListener("hintmark-answer", event => {
     try {
       const found = JSON.parse(event.detail);
       if (found.id !== id) return;
@@ -82,7 +82,7 @@
   });
   const videoOf = () => document.querySelector("#movie_player video") ?? document.querySelector("video");
   function whatIsIt() {
-    if (!about) document.dispatchEvent(new CustomEvent("glosscue-ask"));
+    if (!about) document.dispatchEvent(new CustomEvent("hintmark-ask"));
     const video = videoOf();
     return about ?? { title: document.title.replace(/^\(\d+\) /, "").replace(/ - YouTube$/, ""), channel: "", channelId: "", published: 0,
       seconds: Number.isFinite(video?.duration) ? video.duration : 0, live: video?.duration === Infinity, subs: null };
@@ -95,7 +95,7 @@
       const found = await ask("video", { id: mine, seconds, channelId });
       if (mine !== id) return;
       now = found;
-      if (found?.making && found.making.done !== before) globalThis.glosscueAgain?.(); // a new part: show its lines at once
+      if (found?.making && found.making.done !== before) globalThis.hintmarkAgain?.(); // a new part: show its lines at once
     } catch { now = null; }
     draw();
   }
@@ -123,7 +123,7 @@
     const stopped = making && ["paused", "incomplete", "failed"].includes(making.status), cost = Math.max(1, now.cost - (stopped ? making.done : 0));
     if (now.subs && !stopped) return [title("This video has your subs"),
       row(press(now.hidden ? "Show subs" : "Hide subs", () => ask("hide", !now.hidden), now.hidden ? "strong" : "")),
-      p("Size and style: click the Glosscue icon next to the address bar. Drag a line to move it.")];
+      p("Size and style: click the Hintmark icon next to the address bar. Drag a line to move it.")];
     return [
       title(!stopped ? "Make English subs?" : making.status === "incomplete" ? "Some parts are missing" : "Making subs stopped"),
       stopped ? p(making.message) : video.subs?.some(language => language.toLowerCase().startsWith("en")) && p("This video already has English subs from the uploader."),

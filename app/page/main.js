@@ -1,4 +1,4 @@
-// The page of Glosscue. The website and the extension use the same files. The extension can do more: read YouTube's feed, hear lives.
+// The page of Hintmark. The website and the extension use the same files. The extension can do more: read YouTube's feed, hear lives.
 import { inExtension } from "../core/keep.js";
 import { look } from "../core/channels.js";
 import { videos, work } from "../core/maker.js";
@@ -11,9 +11,9 @@ import { settingsPage } from "./settings.js";
 import { videosPage } from "./videos.js";
 import { leaveWatch, watchPage } from "./watch.js";
 
-if (window.top !== window) { // another website shows Glosscue inside itself, to make you press something here
+if (window.top !== window) { // another website shows Hintmark inside itself, to make you press something here
   document.documentElement.remove();
-  throw new Error("Glosscue does not work inside another website.");
+  throw new Error("Hintmark does not work inside another website.");
 }
 
 const PAGES = { videos: videosPage, live: livePage, context: contextPage, settings: settingsPage, style: stylePage, watch: watchPage };
@@ -64,6 +64,6 @@ if (inExtension) {
 }
 await showPage().catch(problem => {
   console.error(problem);
-  $("page").replaceChildren(h("h1", "Glosscue can't start"), h("p", "Your browser does not let this page keep anything. Private windows of some browsers do that."));
+  $("page").replaceChildren(h("h1", "Hintmark can't start"), h("p", "Your browser does not let this page keep anything. Private windows of some browsers do that."));
 });
 app.work();

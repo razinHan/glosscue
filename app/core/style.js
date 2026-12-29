@@ -30,7 +30,7 @@ export const MODES = [["auto", "Same as device"], ["day", "Day"], ["night", "Nig
 
 /** App colors. Every one was checked to be readable. */
 export const THEMES = [
-  { id: "glosscue", name: "Glosscue",
+  { id: "hintmark", name: "Hintmark",
     day: { bg: "#f6f3ec", card: "#fffefb", nav: "#fffefb", track: "#e3ddd0", text: "#1d2433", soft: "#5c6070", line: "#e6e0d4", edge: "#868592", main: "#2b3a67", onMain: "#ffffff" },
     night: { bg: "#13161e", card: "#20242f", nav: "#191d27", track: "#2f3442", text: "#f3efe6", soft: "#b9b7bd", line: "#2f3442", edge: "#6a6e80", main: "#f3dfc8", onMain: "#1d2433" } },
   { id: "pink", name: "Pink",
@@ -56,7 +56,7 @@ export const THEMES = [
     night: { bg: "#161616", card: "#272727", nav: "#1f1f1f", track: "#353535", text: "#f2f2f2", soft: "#b9b9b9", line: "#353535", edge: "#717171", main: "#ffffff", onMain: "#161616" } }
 ];
 
-export const DEFAULT = { theme: "glosscue", mode: "auto", spoken: LOOKS[0].spoken, printed: LOOKS[0].printed };
+export const DEFAULT = { theme: "hintmark", mode: "auto", spoken: LOOKS[0].spoken, printed: LOOKS[0].printed };
 
 const pick = (list, id, otherwise) => list.some(one => one.id === id) ? id : otherwise;
 function readLine(data, otherwise) {
@@ -76,7 +76,7 @@ export function lineCss(look) {
   return {
     color: find(COLORS, look.color).hex,
     "background-color": find(BACKS, look.back).hex + strength,
-    "font-family": `${font.id === "clean" ? "" : `"Glosscue ${font.id}", `}"Segoe UI", Roboto, system-ui, sans-serif`,
+    "font-family": `${font.id === "clean" ? "" : `"Hintmark ${font.id}", `}"Segoe UI", Roboto, system-ui, sans-serif`,
     "font-weight": font.weight,
     "font-size": `${font.scale}em`,
     "-webkit-text-stroke": outline ? `${outline}em ${look.color === "black" ? "#ffffff" : "#000000"}` : "0",

@@ -7,7 +7,7 @@ timeout 20m gradle --no-daemon connectedReleaseAndroidTest $ONLY
 result=$?
 mkdir -p pictures
 adb logcat -d -b crash > pictures/crash.txt
-adb logcat -d | grep -E "glosscue|AndroidRuntime" | tail -400 > pictures/log.txt
+adb logcat -d | grep -E "hintmark|AndroidRuntime" | tail -400 > pictures/log.txt
 for name in $(adb shell ls /data/local/tmp/ | tr -d '\r' | grep -E 'png|mp4'); do adb pull "/data/local/tmp/$name" pictures/ > /dev/null; done
 # Small copies in the log, for whoever can read the log but not download files
 command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) > /dev/null 2>&1
