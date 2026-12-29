@@ -27,6 +27,10 @@ Download `hintmark-extension-….zip` from [Releases](https://github.com/razinHa
 
 To see Hintmark all the time, press the puzzle piece next to the address bar, then the pin next to Hintmark.
 
+**Getting a newer version.** Chrome does not update an extension that you added by hand. Download the new `.zip`, unpack it into the same folder and let it replace the old files. Then press the round arrow on Hintmark's card in `chrome://extensions`, and reload YouTube. Your key, videos and words stay. The card shows the version.
+
+**Do you still have Glosscue 0.1.0, the first name of this app?** Chrome sees Hintmark as a new app. On Glosscue's **Context** page, press **Save as a file**. Remove Glosscue, add Hintmark as above, and press **Open a pack** on its **Context** page. Add your key again. Subs that you made have to be made again, or saved as `.srt` files first.
+
 ### 3. Add your key
 
 ![The small Hintmark window, and the window for the key](guide/2-key.jpg)
