@@ -29,7 +29,7 @@ const watchPage = id => `<!DOCTYPE html><title>${TITLES[id][0]} - YouTube</title
   document.querySelector("#movie_player").getPlayerResponse = () => ({ videoDetails: { videoId: "${id}", title: ${JSON.stringify(TITLES[id][0])}, author: "Kitchen <b>bold</b>", channelId: "${CHANNEL}", lengthSeconds: "${TITLES[id][1]}", isLive: ${id === LIVE} },
     microformat: { playerMicroformatRenderer: { publishDate: "2026-12-01T10:00:00Z" } } });
   // A curious page: it notes everything that it can hear.
-  for (const name of ["message", "glosscue-answer", "glosscue-ask"]) { addEventListener(name, e => heard.push(JSON.stringify(e.data ?? e.detail ?? ""))); document.addEventListener(name, e => heard.push(JSON.stringify(e.data ?? e.detail ?? ""))); }
+  for (const name of ["message", "hintmark-answer", "hintmark-ask"]) { addEventListener(name, e => heard.push(JSON.stringify(e.data ?? e.detail ?? ""))); document.addEventListener(name, e => heard.push(JSON.stringify(e.data ?? e.detail ?? ""))); }
 </script>`;
 
 const embedPage = id => `<!DOCTYPE html><body style="margin:0;background:#345"><script>
@@ -54,18 +54,18 @@ function subsFor(body) {
 export async function makeWorld() {
   const asked = [];                       // every request to Google: { path, body, key }
   const google = { busy: 0, feed: 503 };  // the tests change how Google and YouTube behave
-  const folder = await mkdtemp(join(tmpdir(), "glosscue-"));
+  const folder = await mkdtemp(join(tmpdir(), "hintmark-"));
   execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=stand-in", "-keyout", join(folder, "key.pem"), "-out", join(folder, "cert.pem")], { stdio: "ignore" });
   const sound = talking(300);
 
   const server = createServer({ key: await readFile(join(folder, "key.pem")), cert: await readFile(join(folder, "cert.pem")) }, async (request, response) => {
     const { hostname, pathname, searchParams } = new URL(request.url, `https://${request.headers.host}`);
     const send = (code, type, text, more = {}) => { response.writeHead(code, { "Content-Type": type, ...more }); response.end(text); };
-    if (hostname === "glosscue.test") {
+    if (hostname === "hintmark.test") {
       const file = pathname === "/" ? "/index.html" : pathname;
       try { return send(200, TYPES[extname(file)] ?? "text/plain", await readFile(join("dist/website", file)), HEADERS); } catch { return send(404, "text/plain", "", HEADERS); }
     }
-    if (hostname === "evil.test") return send(200, "text/html", `<iframe src="https://glosscue.test/"></iframe>`);
+    if (hostname === "evil.test") return send(200, "text/html", `<iframe src="https://hintmark.test/"></iframe>`);
     if (hostname === "i.ytimg.com") return send(200, "image/svg+xml", `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#8aa"/></svg>`);
     if (hostname === "www.youtube-nocookie.com") return send(200, "text/html", embedPage(pathname.split("/").at(-1)));
     if (hostname === "www.youtube.com") {
@@ -112,7 +112,7 @@ export async function makeWorld() {
   });
   await new Promise(done => server.listen(0, "127.0.0.1", done));
 
-  /** Chrome with this world around it. extension: with Glosscue in it. */
+  /** Chrome with this world around it. extension: with Hintmark in it. */
   async function browser({ extension = false } = {}) {
     const profile = await mkdtemp(join(tmpdir(), "chrome-")), app = join(process.cwd(), "app");
     const context = await chromium.launchPersistentContext(profile, { channel: "chromium", ignoreHTTPSErrors: true, viewport: { width: 1200, height: 860 }, args: [

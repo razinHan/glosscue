@@ -94,7 +94,7 @@ document.addEventListener("click", closeMenus);
 /** Gives the person a file. */
 export function saveFile(name, ending, type, text) {
   const file = URL.createObjectURL(new Blob([text], { type }));
-  h("a", { href: file, download: (name.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 80) || "glosscue") + ending }).click();
+  h("a", { href: file, download: (name.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 80) || "hintmark") + ending }).click();
   setTimeout(() => URL.revokeObjectURL(file), 10_000);
 }
 

@@ -5,7 +5,7 @@ import { button, choose, field, h, openDialog, section, youTube } from "./parts.
 import { app } from "./app.js";
 
 export function livePage() {
-  const steps = h("ol.steps", h("li", "Open a live, or any video, on YouTube."), h("li", "Press the Glosscue button in the corner of the video."), h("li", "Choose the language that people speak, and press Start."));
+  const steps = h("ol.steps", h("li", "Open a live, or any video, on YouTube."), h("li", "Press the Hintmark button in the corner of the video."), h("li", "Choose the language that people speak, and press Start."));
   if (!inExtension) return [h("h1", "Live"),
     h("div.card.stack", h("b", "Live subs need the extension"), h("p.small", "A website can't hear a YouTube video. The free Chrome extension can, and it translates while you watch."),
       h("div", h("a", { href: app.GUIDE, target: "_blank", rel: "noopener" }, "How to add the extension")))];

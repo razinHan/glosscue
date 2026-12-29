@@ -14,7 +14,7 @@ const now = await ask("status", id);
 
 $("video").textContent = !id ? "Open a video on YouTube to see its subs."
   : now.busy ? `Subs are being made: ${now.busy.done} of ${now.busy.total} parts.${now.subs ? " You can start watching." : ""}`
-  : now.subs ? "This video has your subs." : "This video has no Glosscue subs yet.";
+  : now.subs ? "This video has your subs." : "This video has no Hintmark subs yet.";
 $("make").hidden = !id || now.subs || !!now.busy || !now.hasKey;
 $("key").hidden = now.hasKey;
 $("show").checked = !now.hidden;

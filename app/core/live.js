@@ -89,7 +89,7 @@ export class Live {
       return this.connect();
     }
     const why = /api.?key|permission|not valid|unauth/i.test(reason) ? "Google did not accept your Gemini key. Add it again in Settings."
-      : /not found|not supported|invalid argument|unknown name/i.test(reason) ? "Google does not offer this live model any more. Look for a new version of Glosscue." : "";
+      : /not found|not supported|invalid argument|unknown name/i.test(reason) ? "Google does not offer this live model any more. Look for a new version of Hintmark." : "";
     if (why || ++this.tries > 6) {
       this.tell({ state: "off", problem: why || (/quota|exhaust|rate/i.test(reason) ? "Google's free limit for live subs is reached. Try again later." : "I can't reach Google's live service. Try again in a few minutes.") });
       return this.stop();

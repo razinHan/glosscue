@@ -78,7 +78,7 @@ async function make(video) {
   const failed = [];
   let stopped = "";
   const worker = async number => {
-    await wait(number * (globalThis.glosscueTest?.gap ?? 6)); // if Google is busy, only the first part finds out
+    await wait(number * (globalThis.hintmarkTest?.gap ?? 6)); // if Google is busy, only the first part finds out
     for (let piece; !stopped && (piece = todo.shift());) {
       const [from, to] = making.askedPart(piece, length);
       try {
@@ -103,7 +103,7 @@ async function make(video) {
 }
 
 /** Makes the waiting videos one after another. Only one tab does this. */
-export const work = () => navigator.locks.request("glosscue making", { ifAvailable: true }, async lock => {
+export const work = () => navigator.locks.request("hintmark making", { ifAvailable: true }, async lock => {
   if (!lock) return;
   // A video that was busy when the last tab was closed goes on. Its finished parts are not made again.
   await change("videos", [], list => list.map(v => v.status === "working" ? { ...v, status: "waiting" } : v));

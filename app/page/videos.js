@@ -39,7 +39,7 @@ const dateOf = video => sorting().by === "published" ? video.published ? `Upload
 
 // ---------- a new video ----------
 const addLink = () => openDialog("Add a link", h("div.stack", field("YouTube link", "link", { type: "url", placeholder: "https://www.youtube.com/watch?v=…" }),
-  inExtension && h("p.small", "The video opens on YouTube. Press the Glosscue button on it there.")), inExtension ? "Open" : "Check", async form => {
+  inExtension && h("p.small", "The video opens on YouTube. Press the Hintmark button on it there.")), inExtension ? "Open" : "Check", async form => {
   const id = videoId(form.link.value);
   if (!id) throw new Problem("That is not a YouTube video link.");
   if (inExtension) window.open(youTube(id));
@@ -107,7 +107,7 @@ const begin = () => h("div.card.stack", h("b", "Three steps to your first subs")
   h("ol.steps",
     h("li", "Get a free Gemini key from Google. It takes a minute, and you pay nothing."),
     h("li", "Add it here. It stays in this browser."),
-    h("li", inExtension ? "Open a video on YouTube and press the Glosscue button on it." : "Press Add a link and paste a YouTube link.")),
+    h("li", inExtension ? "Open a video on YouTube and press the Hintmark button on it." : "Press Add a link and paste a YouTube link.")),
   h("div.row.end", link("Guide with pictures", app.GUIDE, "button plain"), button("Add your key", addKey, "strong")));
 
 export function videosPage() {

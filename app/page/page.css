@@ -1,9 +1,9 @@
-@font-face { font-family: "Glosscue rounded"; src: url("../fonts/rounded.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Glosscue modern"; src: url("../fonts/modern.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Glosscue book"; src: url("../fonts/book.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Glosscue narrow"; src: url("../fonts/narrow.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Glosscue hand"; src: url("../fonts/hand.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Glosscue typewriter"; src: url("../fonts/typewriter.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hintmark rounded"; src: url("../fonts/rounded.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hintmark modern"; src: url("../fonts/modern.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hintmark book"; src: url("../fonts/book.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hintmark narrow"; src: url("../fonts/narrow.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hintmark hand"; src: url("../fonts/hand.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hintmark typewriter"; src: url("../fonts/typewriter.woff2") format("woff2"); font-display: swap; }
 /* The usual colors, until the page has read yours. core/style.js has all of them. */
 :root { color-scheme: light dark; --bg: #f6f3ec; --nav: #fffefb; --card: #fffefb; --track: #e3ddd0; --text: #1d2433; --soft: #5c6070;
         --line: #e6e0d4; --edge: #868592; --main: #2b3a67; --on-main: #fff; --bad: #b3261e; }

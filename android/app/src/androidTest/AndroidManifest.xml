@@ -3,7 +3,7 @@
     <application>
         <!-- A pretend video app, only for the moving picture of the demo -->
         <activity
-            android:name="io.github.razinhan.glosscue.DemoVideo"
+            android:name="io.github.razinhan.hintmark.DemoVideo"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />

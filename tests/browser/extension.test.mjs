@@ -33,7 +33,7 @@ async function pressOnTube(name) {
   await tube.mouse.click((c[0] + c[4]) / 2, (c[1] + c[5]) / 2);
   await session.detach();
 }
-const lane = name => tube.locator(`.glosscue-${name} > span`).textContent();
+const lane = name => tube.locator(`.hintmark-${name} > span`).textContent();
 
 test("the key and a word are saved on the page of the extension", async () => {
   await press("Add your key");
@@ -50,13 +50,13 @@ test("the key and a word are saved on the page of the extension", async () => {
 
 test("the button on YouTube makes subs, and they appear on the video", async () => {
   tube = await chrome.page(`https://www.youtube.com/watch?v=${VIDEO}`);
-  await pressOnTube("Glosscue subs");
+  await pressOnTube("Hintmark subs");
   await waitFor("Make English subs?");
   await waitFor("Gemini needs about 1 request.");
   await pressOnTube("Make subs");
   await waitFor("This video has your subs");
   await tube.evaluate(() => { document.querySelector("video").currentTime = 9; });
-  await tube.waitForFunction(() => document.querySelector(".glosscue-bottom > span")?.textContent === "Junho burned it again.");
+  await tube.waitForFunction(() => document.querySelector(".hintmark-bottom > span")?.textContent === "Junho burned it again.");
   assert.equal(await lane("top"), "A moment later");
   const { body } = world.asked.find(a => a.path.includes("3.8-flash:stream"));
   assert.match(body.contents[0].parts[1].text, /\["준호","Junho"\]/);
@@ -69,7 +69,7 @@ test("the subs are on YouTube, but nothing of the player is hidden", async () =>
 
 test("a click that a script makes does nothing", async () => {
   await tube.mouse.click(300, 300); // closes the window
-  await tube.evaluate(() => document.querySelector(".glosscue")?.click());
+  await tube.evaluate(() => document.querySelector(".hintmark")?.click());
   await tube.waitForTimeout(500);
   assert.ok(!(await seen()).some(n => n.name.value === "Hide subs"));
 });
@@ -77,11 +77,11 @@ test("a click that a script makes does nothing", async () => {
 test("live subs: a sentence that comes in two halves becomes one line", async () => {
   tube = await chrome.page(`https://www.youtube.com/watch?v=${LIVE}`);
   await tube.evaluate(() => document.querySelector("video").play());
-  await pressOnTube("Glosscue subs");
+  await pressOnTube("Hintmark subs");
   await waitFor("Translate live");
   await pressOnTube("Start");
   await waitFor("Live subs are on");
-  await tube.waitForFunction(() => [...document.querySelectorAll(".glosscue-live span")].some(s => s.textContent === "EN(저는 항상 마지막에 간을 봐요.)"), null, { timeout: 30_000 });
+  await tube.waitForFunction(() => [...document.querySelectorAll(".hintmark-live span")].some(s => s.textContent === "EN(저는 항상 마지막에 간을 봐요.)"), null, { timeout: 30_000 });
   const live = world.asked.find(a => a.path === "live");
   assert.deepEqual(live.setup.inputAudioTranscription.languageCodes, ["ko-KR"]);
   assert.deepEqual(live.setup.inputAudioTranscription.customVocabulary, ["준호"]);
@@ -92,7 +92,7 @@ test("live subs: a sentence that comes in two halves becomes one line", async ()
 
 test("a channel is followed without a second key, also when YouTube's feed is away for a while", async () => {
   tube = await chrome.page(`https://www.youtube.com/watch?v=${VIDEO}`);
-  await pressOnTube("Glosscue subs");
+  await pressOnTube("Hintmark subs");
   await pressOnTube("Follow this channel");
   await waitFor("Stop following");
   await page.goto(page.url().replace(/#.*|$/, "#videos"));
@@ -110,12 +110,12 @@ test("a channel is followed without a second key, also when YouTube's feed is aw
 
 test("the size and the style of the small window reach the video", async () => {
   const small = await chrome.page("popup.html");
-  const before = await tube.evaluate(() => parseFloat(document.querySelector(".glosscue-bottom").style.fontSize));
+  const before = await tube.evaluate(() => parseFloat(document.querySelector(".hintmark-bottom").style.fontSize));
   await small.locator("#size").selectOption({ label: "Huge" });
-  await tube.waitForFunction(old => parseFloat(document.querySelector(".glosscue-bottom").style.fontSize) > old, before);
+  await tube.waitForFunction(old => parseFloat(document.querySelector(".hintmark-bottom").style.fontSize) > old, before);
   await small.locator("#show").uncheck();
   await tube.evaluate(() => { document.querySelector("video").currentTime = 9; });
-  await tube.waitForFunction(() => document.querySelector(".glosscue-bottom > span").textContent === "");
+  await tube.waitForFunction(() => document.querySelector(".hintmark-bottom > span").textContent === "");
   assert.deepEqual(small.problems, []);
 });
 

@@ -1,9 +1,9 @@
-// What this browser keeps: subs, words, style and your key. Nothing here is ever sent to Glosscue.
+// What this browser keeps: subs, words, style and your key. Nothing here is ever sent to Hintmark.
 let opened;
 
 function store(mode, work) {
   opened ??= new Promise((done, failed) => {
-    const ask = indexedDB.open("glosscue", 1);
+    const ask = indexedDB.open("hintmark", 1);
     ask.onupgradeneeded = () => ask.result.createObjectStore("kept");
     ask.onsuccess = () => done(ask.result);
     ask.onerror = () => failed(ask.error);
@@ -26,7 +26,7 @@ export const kept = {
 };
 
 /** Changes a kept value and gives the new one. The lock makes sure that only one tab changes it at a time. */
-export const change = (name, otherwise, how) => navigator.locks.request(`glosscue ${name}`, async () => {
+export const change = (name, otherwise, how) => navigator.locks.request(`hintmark ${name}`, async () => {
   const value = how(await kept.get(name, otherwise));
   await kept.set(name, value);
   return value;

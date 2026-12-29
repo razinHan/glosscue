@@ -4,14 +4,14 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersion = "0.1.0"
+val appVersion = "0.2.0"
 
 android {
-    namespace = "io.github.razinhan.glosscue"
+    namespace = "io.github.razinhan.hintmark"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "io.github.razinhan.glosscue"
+        applicationId = "io.github.razinhan.hintmark"
         minSdk = 29
         targetSdk = 35
         versionCode = appVersion.split(".").fold(0) { sum, part -> sum * 100 + part.toInt() }

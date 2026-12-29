@@ -69,6 +69,6 @@ export function stylePage() {
       choices("Outline", styles.OUTLINES.map(o => chip(o.name, look.outline === o.id, () => set({ outline: o.id })))),
       choices("Background", styles.BACKS.map(b => swatch(`${b.name} background`, look.back === b.id, b.hex, () => set({ back: b.id, opacity: look.opacity || 75 }))), "swatches"),
       choices("Background strength", styles.OPACITIES.map(o => chip(o ? `${o}%` : "Off", look.opacity === o, () => set({ opacity: o }))))),
-    h("p.small", "For the size and the place on YouTube, click the Glosscue icon at the top right of your browser. You can also drag the lines on the video."),
+    h("p.small", "For the size and the place on YouTube, click the Hintmark icon at the top right of your browser. You can also drag the lines on the video."),
   ];
 }

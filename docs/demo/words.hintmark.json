@@ -1,0 +1,14 @@
+{
+  "format": "hintmark-pack",
+  "version": 1,
+  "name": "Three disasters",
+  "about": "A cartoon with three short scenes: a cook who burns everything, a camping leader who can't put up a tent, and a captain who only catches boots.",
+  "names": [
+    ["Chef Quemado", "Chef Burnt"],
+    ["Quemado", "Burnt"],
+    ["Tía Cucharón", "Auntie Ladle"],
+    ["허당 대장", "Captain Clumsy"],
+    ["長靴さん", "Mr. Boot"]
+  ],
+  "words": []
+}

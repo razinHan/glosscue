@@ -21,7 +21,7 @@
     if (loaded.has(id)) return;
     loaded.add(id);
     const { result } = await chrome.runtime.sendMessage({ ask: "font", value: id });
-    if (result) document.fonts.add(await new FontFace(`Glosscue ${id}`, Uint8Array.from(atob(result), letter => letter.charCodeAt(0)).buffer).load());
+    if (result) document.fonts.add(await new FontFace(`Hintmark ${id}`, Uint8Array.from(atob(result), letter => letter.charCodeAt(0)).buffer).load());
   }
 
   /** Drag a line up or down. A click still stops and starts the video. */
@@ -37,7 +37,7 @@
     span.onpointermove = event => {
       if (!span.hasPointerCapture(event.pointerId) || !look || !dragged && Math.abs(event.clientY - start) < 5) return;
       dragged = name;
-      const by = (event.clientY - start) / span.closest(".glosscue-lane").parentElement.clientHeight;
+      const by = (event.clientY - start) / span.closest(".hintmark-lane").parentElement.clientHeight;
       look.places[name] = Math.min(.85, Math.max(0, from + (name === "top" ? by : -by)));
     };
     span.onpointerup = () => {
@@ -57,10 +57,10 @@
   }
 
   function lane(player, name) {
-    let box = player.querySelector(`.glosscue-${name}`);
+    let box = player.querySelector(`.hintmark-${name}`);
     if (!box) {
       box = document.createElement("div");
-      box.className = `glosscue-lane glosscue-${name}`;
+      box.className = `hintmark-lane hintmark-${name}`;
       box.append(document.createElement("span"));
       player.append(box);
       letDrag(box.firstChild, name);
@@ -93,10 +93,10 @@
     const key = JSON.stringify(rows) + (rows.length ? box.dataset.css : "");
     if (box.dataset.live === key) return;
     box.dataset.live = key;
-    box.querySelectorAll(".glosscue-live").forEach(row => row.remove());
+    box.querySelectorAll(".hintmark-live").forEach(row => row.remove());
     for (const { text, soft } of rows) {
       const row = document.createElement("div"), words = document.createElement("span");
-      row.className = `glosscue-live${soft ? " glosscue-soft" : ""}`;
+      row.className = `hintmark-live${soft ? " hintmark-soft" : ""}`;
       words.textContent = text;
       for (const [name, value] of Object.entries(look?.css.bottom ?? {})) words.style.setProperty(name, value);
       letDrag(words, "bottom");
@@ -108,7 +108,7 @@
   function tick() {
     if (ended) {
       clearInterval(timer);
-      document.querySelectorAll(".glosscue-lane").forEach(box => box.remove());
+      document.querySelectorAll(".hintmark-lane").forEach(box => box.remove());
       return;
     }
     const id = location.pathname === "/watch" ? new URLSearchParams(location.search).get("v") : null;
@@ -123,7 +123,7 @@
     const player = video?.closest("#movie_player, .html5-video-player") ?? video?.parentElement;
     if (!player) return;
     const ad = player.classList.contains("ad-showing");
-    const live = globalThis.glosscueLive?.on ? ad ? [] : glosscueLive.lines() : null; // live lines take the place of finished subs
+    const live = globalThis.hintmarkLive?.on ? ad ? [] : hintmarkLive.lines() : null; // live lines take the place of finished subs
     drawLive(lane(player, "bottom").parentElement, live ?? []);
     for (const name of ["top", "bottom"]) {
       const text = ad || live ? "" : lineAt(name, video.currentTime);
@@ -134,5 +134,5 @@
 
   const timer = setInterval(tick, 100);
   chrome.runtime.onMessage.addListener(() => { asked = 0; });
-  globalThis.glosscueAgain = () => { asked = 0; }; // for button.js
+  globalThis.hintmarkAgain = () => { asked = 0; }; // for button.js
 })();

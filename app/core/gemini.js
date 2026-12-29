@@ -46,7 +46,7 @@ export async function requestsToday() {
 
 // ---------- which model ----------
 const resting = new Map(); // model → { until, long }. A busy model rests, so no request is wasted on it
-const rest = (model, long) => resting.set(model, { until: Date.now() + (long ? LONG : globalThis.glosscueTest?.pause ?? PAUSE), long });
+const rest = (model, long) => resting.set(model, { until: Date.now() + (long ? LONG : globalThis.hintmarkTest?.pause ?? PAUSE), long });
 const rests = model => (resting.get(model)?.until ?? 0) > Date.now();
 
 async function usedUp(model) {
@@ -91,7 +91,7 @@ export async function askGemini(model, body, main = true) {
 
 /** Asks the best model that has room. When none has, it waits and tries again a few times. Gives the text and the model. */
 export async function askPatiently(body, { stopped, waiting }) {
-  const waits = globalThis.glosscueTest?.waits ?? [65, 130, 260]; // seconds. Over a minute, because of the limit for one minute
+  const waits = globalThis.hintmarkTest?.waits ?? [65, 130, 260]; // seconds. Over a minute, because of the limit for one minute
   for (const seconds of [...waits, null]) {
     const tried = new Set();
     let problem = new Refused(BUSY, true);

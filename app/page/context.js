@@ -32,7 +32,7 @@ const editAbout = pack => openDialog("What is this about?", h("div.stack",
 "Save", form => changePack(old => ({ ...old, name: clean(form.name.value, LIMITS.name) || old.name, about: clean(form.about.value, LIMITS.about) })));
 
 // ---------- packs as files ----------
-const savePack = pack => saveFile(pack.name, ".glosscue.json", "application/json", writePackFile(pack));
+const savePack = pack => saveFile(pack.name, ".hintmark.json", "application/json", writePackFile(pack));
 
 /** Shows what is in a file before anything of it is used. */
 function openPack() {

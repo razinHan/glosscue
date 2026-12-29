@@ -1,6 +1,6 @@
 <img src="brand/logo.svg" width="72" alt="">
 
-# Glosscue
+# Hintmark
 
 **Good English subs for YouTube videos and lives that have none. You tell it the names, nicknames and inside jokes, and it uses them.**
 
@@ -8,14 +8,14 @@
 
 *The real extension on a cartoon that was made for this page. Every line is Gemini's real answer, saved and played back. [Watch the cartoon on YouTube](https://youtu.be/EABcRUUjZ-Y).*
 
-Many subtitle tools translate word by word and get every name wrong. Glosscue does four things differently:
+Many subtitle tools translate word by word and get every name wrong. Hintmark does four things differently:
 
 1. **Context.** You keep a small list of names, nicknames and jokes. Every video and live uses it, and you can share it as a file.
 2. **It reads the picture too.** Speech goes at the bottom. Text that is printed on the video goes at the top.
 3. **Whole sentences in live subs.** It waits until a sentence is finished, so you don't read broken pieces.
-4. **Your own AI key.** It uses your free Gemini key. There is no Glosscue server, no account and nothing to pay.
+4. **Your own AI key.** It uses your free Gemini key. There is no Hintmark server, no account and nothing to pay.
 
-It has a Chrome extension, which shows the subs on YouTube itself, and a [website](https://glosscue.nhanrazin.workers.dev), which shows a video with its subs underneath. The [Android app](docs/guide.md#on-an-android-phone) floats them over the YouTube app.
+It has a Chrome extension, which shows the subs on YouTube itself, and a [website](https://hintmark.nhanrazin.workers.dev), which shows a video with its subs underneath. The [Android app](docs/guide.md#on-an-android-phone) floats them over the YouTube app.
 
 ## Does the context help? A first look
 
@@ -41,11 +41,11 @@ This is one clip and one run each, so it shows what can happen and not how often
 **[Step by step, with pictures](docs/guide.md)** for Chrome, Android and the website. The short version for Chrome, if you are 18 or older:
 
 1. **Get a free key** from [Google AI Studio](https://aistudio.google.com/apikey): press **Create API key** and copy it.
-2. **Get Glosscue.** Download `glosscue-extension-….zip` from [Releases](https://github.com/razinHan/glosscue/releases/latest) and unpack it.
+2. **Get Hintmark.** Download `hintmark-extension-….zip` from [Releases](https://github.com/razinHan/hintmark/releases/latest) and unpack it.
 3. **Add it to Chrome.** Open `chrome://extensions`, turn on **Developer mode** (1), press **Load unpacked** (2) and choose the unpacked folder.
 
    ![Developer mode and Load unpacked in Chrome](docs/guide/1-chrome.jpg)
-4. **Add your key.** Click the Glosscue icon next to the address bar, then **Add your Gemini key**.
+4. **Add your key.** Click the Hintmark icon next to the address bar, then **Add your Gemini key**.
 5. **Make subs.** On a YouTube video, press the round button in the corner (1), then **Make subs** (2).
 
    ![The button on the video, and Make subs](docs/guide/3-make.jpg)
@@ -111,18 +111,18 @@ npm run android-files             # after a change in app/core: the styles and t
 
 GitHub builds the Android app and tests it on an emulator. To do it yourself, you need JDK 17 and Gradle 8.11: `cd android && gradle testReleaseUnitTest assembleRelease`.
 
-The browser tests need no key and no internet. They also attack the app: a context pack that gives the AI orders, code inside names, a website that shows Glosscue inside itself, and a YouTube page that tries to see your key.
+The browser tests need no key and no internet. They also attack the app: a context pack that gives the AI orders, code inside names, a website that shows Hintmark inside itself, and a YouTube page that tries to see your key.
 
 ## Privacy and safety
 
 - Your key, subs and words stay in your browser, or on your phone. The key is only sent to Google.
 - With a free key, Google may use what you send to improve its products, and people may read it. For lives, that includes the sound of the video. See [Google's terms](https://ai.google.dev/gemini-api/terms).
-- How Glosscue is protected, and how to report a problem: [SECURITY.md](SECURITY.md).
+- How Hintmark is protected, and how to report a problem: [SECURITY.md](SECURITY.md).
 
 ## Who made this
 
-I am Nurhan Razin, a student of Intelligent Systems Engineering in Malaysia. I designed Glosscue, decided how it works and tested it. The code was written with help from AI (Claude).
+I am Nurhan Razin, a student of Intelligent Systems Engineering in Malaysia. I designed Hintmark, decided how it works and tested it. The code was written with help from AI (Claude).
 
-Glosscue is free software under the [AGPL-3.0](LICENSE). You may use, study, change and share it. If you change it and offer it to others, also as an online service, you have to share your changes under the same licence. The fonts have their own free licences, in [`app/fonts/LICENSES.txt`](app/fonts/LICENSES.txt).
+Hintmark is free software under the [AGPL-3.0](LICENSE). You may use, study, change and share it. If you change it and offer it to others, also as an online service, you have to share your changes under the same licence. The fonts have their own free licences, in [`app/fonts/LICENSES.txt`](app/fonts/LICENSES.txt).
 
-Glosscue is not connected to YouTube or Google.
+Hintmark is not connected to YouTube or Google.

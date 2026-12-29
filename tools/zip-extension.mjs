@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, rm } from "node:fs/promises";
 
 const { version } = JSON.parse(await readFile("app/manifest.json", "utf8"));
-const file = `glosscue-extension-${version}.zip`;
+const file = `hintmark-extension-${version}.zip`;
 await mkdir("dist", { recursive: true });
 await rm(`dist/${file}`, { force: true });
 execFileSync("zip", ["-qrX", `../dist/${file}`, "."], { cwd: "app" });
