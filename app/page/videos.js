@@ -3,7 +3,7 @@ import { splitVideo, clock, videoId } from "../core/making.js";
 import { inExtension, kept, Problem } from "../core/keep.js";
 import * as maker from "../core/maker.js";
 import { look } from "../core/channels.js";
-import { button, choose, field, h, menu, note, openDialog, picture, saveFile, section, youTube } from "./parts.js";
+import { button, choose, dialogNext, field, h, menu, note, openDialog, picture, saveFile, section, youTube } from "./parts.js";
 import { addKey } from "./settings.js";
 import { lookUp } from "./tube.js";
 import { toSrt } from "../core/srt.js";
@@ -51,20 +51,24 @@ async function check(id) {
   const old = app.state.videos.find(v => v.id === id);
   if (["waiting", "working"].includes(old?.status)) throw new Problem("These subs are already on the way.");
   if (old?.status === "ready") throw new Problem("You already have these subs.");
-  const found = await lookUp(id);
-  if (!found) throw new Problem("YouTube does not show this video. It may be private, deleted, or only for some countries.");
-  if (found.live) throw new Problem("This video is live right now. Live subs need the extension.");
+  const place = h("div"), words = h("div.stack", h("p.small", "Asking YouTube how long it is. This spends nothing.")), body = h("div.stack", place, words);
+  openDialog("One moment", body);
+  const found = await lookUp(id, player => place.append(player));
+  if (!body.isConnected) return false; // you closed the window
+  const sorry = !found ? "YouTube does not show this video. It may be private, deleted, or only for some countries."
+    : found.live ? "This video is live right now. Live subs need the extension." : "";
+  if (sorry) return openDialog("I can't use this one", h("p.bad", { role: "alert" }, sorry)), false;
   const { used, free, sure } = app.state.requests, cost = splitVideo(found.seconds).length;
-  openDialog("Make English subs?", h("div.stack",
-    h("div.beside", picture({ id, seconds: found.seconds }), h("p.title", found.title)),
+  // The words change around the player, because a player that moves starts again
+  words.replaceChildren(
     h("p.small", `Gemini needs about ${cost} ${cost === 1 ? "request" : "requests"}. Used today: ${used} of ${sure ? "" : "about "}${free}.`),
-    h("p.small", "Keep this tab open while the subs are being made.")),
-  "Make subs", async () => {
+    h("p.small", "Keep this tab open while the subs are being made."));
+  dialogNext("Make English subs?", "Make subs", async () => {
     await maker.orderSubs({ id, title: found.title, seconds: found.seconds });
     app.work();
     await app.refresh();
   });
-  return false; // the second window took the place of the first one
+  return false; // the window stays open for the question
 }
 
 const remove = video => openDialog("Remove this video?", h("div.stack", h("p", h("b", nameOf(video))), h("p", "Its subs and your fixes are deleted.")),

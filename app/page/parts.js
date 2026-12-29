@@ -36,8 +36,17 @@ export const link = (text, href, look = "") => h(`a${look && "." + look}`, { hre
 
 /** Shows a window. run gets the form, and the window closes unless it answers false. */
 export function openDialog(title, body, action, run, look = "strong") {
-  const wrong = h("p.bad", { role: "alert" });
-  const form = h("form.stack", h("h2", title), body, wrong, h("div.row.end",
+  $("dialog").replaceChildren(h("form.stack", h("h2", title), body, h("p.bad", { role: "alert" })));
+  dialogNext(title, action, run, look);
+  $("dialog").onclose = () => { if (!$("dialog").open) $("dialog").replaceChildren(); }; // a video in it stops too
+  if (!$("dialog").open) $("dialog").showModal();
+}
+/** Changes the title and the buttons of the open window, and leaves what is in it alone. */
+export function dialogNext(title, action, run, look = "strong") {
+  const form = $("dialog").querySelector("form"), wrong = form.querySelector(":scope > .bad");
+  form.querySelector("h2").textContent = title;
+  form.querySelector(":scope > .end")?.remove();
+  form.append(h("div.row.end",
     h("button.plain", { type: "button", onclick: closeDialog }, run ? "Cancel" : "Close"),
     run && h(`button.${look}`, { type: "submit" }, action)));
   form.onsubmit = async event => {
@@ -54,8 +63,6 @@ export function openDialog(title, body, action, run, look = "strong") {
       press.disabled = false;
     }
   };
-  $("dialog").replaceChildren(form);
-  if (!$("dialog").open) $("dialog").showModal();
 }
 export const closeDialog = () => $("dialog").close();
 

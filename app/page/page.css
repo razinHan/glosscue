@@ -130,7 +130,7 @@ input[type=checkbox]:not(.switch), input[type=radio] { width: 20px; height: 20px
 /* Watching on the website: the player, and the subs under it. */
 .stage { background: #0b0d0d; border-radius: 18px; overflow: hidden; }
 .tube { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-.tube.away { position: fixed; left: -9999px; width: 320px; height: 180px; }
+dialog .tube { min-height: 200px; border-radius: 14px; }
 .cues { min-height: 124px; padding: 12px 16px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font-size: 21px; line-height: 1.35; white-space: pre-line; }
 .cues .sub:empty { display: none; }
 .lines { padding: 6px 8px; max-height: 60vh; overflow: auto; }

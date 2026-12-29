@@ -37,6 +37,8 @@ test("a word in the context reaches the AI, and subs are made", async () => {
   await page.getByText("Junho").waitFor();
   await addLink(VIDEO);
   await page.getByText("Gemini needs about 1 request.").waitFor(); // the length came from YouTube's player, without a second key
+  const player = await page.locator("dialog iframe.tube").boundingBox(); // YouTube wants its player to be seen
+  assert.ok(player.width >= 200 && player.height >= 200 && player.x >= 0 && player.y >= 0, JSON.stringify(player));
   await press("Make subs");
   await page.getByText("Kimchi stew day").waitFor();
   await page.locator(".grid .title").waitFor();
@@ -82,7 +84,10 @@ test("when Google is busy, the next model helps, and a long video comes in parts
 test("a video that YouTube does not show gives a clear message", async () => {
   await addLink("zzzzzzzzzzz");
   await page.getByText("YouTube does not show this video").waitFor();
-  await press("Cancel");
+  await press("Close");
+  await addLink(LONG.replace(/.$/, "y")); // a closed window leaves no video behind
+  await press("Close");
+  await page.waitForFunction(() => !document.querySelector("iframe"));
 });
 
 test("a pack from somebody else is shown first, as text", async () => {
