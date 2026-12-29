@@ -4,9 +4,9 @@
 
 **Good English subs for YouTube videos and lives that have none. You tell it the names, nicknames and inside jokes, and it uses them.**
 
-![The extension at work: a word in the context, making subs, and subs on a video](docs/showcase.gif)
+[![Watch the 75-second video](docs/video.jpg)](https://youtu.be/kRscYusGSEI)
 
-*The real extension on a cartoon that was made for this page. Every line is Gemini's real answer, saved and played back. [Watch the cartoon on YouTube](https://youtu.be/EABcRUUjZ-Y).*
+**[Watch the video (75 seconds)](https://youtu.be/kRscYusGSEI)** · **[Open the website](https://hintmark.nhanrazin.workers.dev)** · **[Guide with pictures](docs/guide.md)**
 
 Many subtitle tools translate word by word and get every name wrong. Hintmark does four things differently:
 
@@ -16,6 +16,10 @@ Many subtitle tools translate word by word and get every name wrong. Hintmark do
 4. **Your own AI key.** It uses your free Gemini key. There is no Hintmark server, no account and nothing to pay.
 
 It has a Chrome extension, which shows the subs on YouTube itself, and a [website](https://hintmark.nhanrazin.workers.dev), which shows a video with its subs underneath. The [Android app](docs/guide.md#on-an-android-phone) floats them over the YouTube app.
+
+![The extension at work: a word in the context, making subs, and subs on a video](docs/showcase.gif)
+
+*The real extension on a cartoon that was made for this page. Every line is Gemini's real answer, saved and played back. [Watch the cartoon on YouTube](https://youtu.be/EABcRUUjZ-Y).*
 
 ## Does the context help? A first look
 
