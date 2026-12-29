@@ -15,7 +15,7 @@ Many subtitle tools translate word by word and get every name wrong. Glosscue do
 3. **Whole sentences in live subs.** It waits until a sentence is finished, so you don't read broken pieces.
 4. **Your own AI key.** It uses your free Gemini key. There is no Glosscue server, no account and nothing to pay.
 
-It has a Chrome extension, which shows the subs on YouTube itself, and a [website](https://glosscue.nhanrazin.workers.dev), which shows a video with its subs underneath. An Android app is being tested.
+It has a Chrome extension, which shows the subs on YouTube itself, and a [website](https://glosscue.nhanrazin.workers.dev), which shows a video with its subs underneath. The [Android app](docs/guide.md#on-an-android-phone) floats them over the YouTube app.
 
 ## Does the context help? A first look
 
@@ -38,13 +38,17 @@ This is one clip and one run each, so it shows what can happen and not how often
 
 ## Try it in 3 minutes
 
-You need Chrome on a computer and a Google account. You have to be 18 or older, because Google asks for that.
+**[Step by step, with pictures](docs/guide.md)** for Chrome, Android and the website. The short version for Chrome, if you are 18 or older:
 
-1. **Get a free key.** Open [Google AI Studio](https://aistudio.google.com/apikey), press **Create API key** and copy it.
-2. **Get Glosscue.** On this page, press the green **Code** button, then **Download ZIP**. Unpack the file.
-3. **Add it to Chrome.** Open `chrome://extensions`, turn on **Developer mode** at the top right, press **Load unpacked**, and choose the folder `app` inside the folder that you unpacked.
-4. **Add your key.** Click the Glosscue icon at the top right of Chrome (it can be behind the puzzle piece), then **Add your Gemini key**.
-5. **Make subs.** Open a YouTube video without English subs and press the round button in its top right corner, then **Make subs**.
+1. **Get a free key** from [Google AI Studio](https://aistudio.google.com/apikey): press **Create API key** and copy it.
+2. **Get Glosscue.** Download `glosscue-extension-….zip` from [Releases](https://github.com/razinHan/glosscue/releases/latest) and unpack it.
+3. **Add it to Chrome.** Open `chrome://extensions`, turn on **Developer mode** (1), press **Load unpacked** (2) and choose the unpacked folder.
+
+   ![Developer mode and Load unpacked in Chrome](docs/guide/1-chrome.jpg)
+4. **Add your key.** Click the Glosscue icon next to the address bar, then **Add your Gemini key**.
+5. **Make subs.** On a YouTube video, press the round button in the corner (1), then **Make subs** (2).
+
+   ![The button on the video, and Make subs](docs/guide/3-make.jpg)
 
 The subs come in parts of 6 minutes, and you can start watching when the first part is ready. For a live, press **Start** under **Translate live**.
 
@@ -58,7 +62,7 @@ The subs come in parts of 6 minutes, and you can start watching when the first p
 | Live subs, Korean | works |
 | Live subs, Japanese, Malay, Spanish and others | beta, see below |
 | Context, packs as files, fixing lines, styles, following channels, saving subs as .srt | works |
-| Android app: the same, on top of the YouTube app, and live subs over other apps | written and tested on an emulator, not released yet |
+| Android app: the same, on top of the YouTube app, and live subs over other apps | test version. It passed its tests on an emulator, but few real phones have tried it |
 | Sharing between devices, AI on your own computer | planned |
 
 **Beta** is only about lives, and only about where a sentence is cut. A language loses the word when 10 minutes of real live speech were checked and at least 9 of 10 lines are whole sentences.

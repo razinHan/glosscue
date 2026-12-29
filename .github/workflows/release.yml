@@ -1,16 +1,20 @@
 name: Release
 
+# To publish a new version: change the number in app/manifest.json, package.json and android/app/build.gradle.kts, then press
+# Actions, Release, Run workflow on GitHub.
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -19,13 +23,21 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
+      - id: version
+        name: Read the version, which has to be the same everywhere
+        run: |
+          version=$(node -p 'require("./app/manifest.json").version')
+          test "$version" = "$(node -p 'require("./package.json").version')"
+          grep -q "val appVersion = \"$version\"" android/app/build.gradle.kts
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
       - run: npm test
       - run: npm run zip
       - name: Put the extension under Releases
-        run: gh release create "$TAG" dist/*.zip --title "Glosscue $TAG" --generate-notes
+        run: |
+          gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "Glosscue $TAG" --notes "How to install it, with pictures: https://github.com/razinHan/glosscue/blob/main/docs/guide.md"
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ steps.version.outputs.tag }}
 
   android:
     needs: release
@@ -52,4 +64,4 @@ jobs:
           ANDROID_KEY: ${{ secrets.ANDROID_KEY }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ needs.release.outputs.tag }}

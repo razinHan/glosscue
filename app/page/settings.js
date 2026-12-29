@@ -39,6 +39,7 @@ export function settingsPage() {
       h("div", h("div", "Translated titles", h("p.small", "Off: titles stay as the uploader wrote them")), toggle("Translated titles", titles, on => kept.set("titles", on).then(app.refresh))))),
     section("About", "", h("div.card.list",
       h("div", h("div", "Everything stays in this browser", h("p.small", "Glosscue has no account, no server and no counting of visitors.")), h("span.own", button("Delete all", deleteAll, "plain.danger"))),
+      h("div", h("span", "Help"), h("span.own", link("Guide with pictures", app.GUIDE))),
       h("div", h("span", "Open source, AGPL-3.0"), h("span.own", link("See the code", app.REPOSITORY))))),
   ];
 }

@@ -3,7 +3,7 @@ import { splitVideo, clock, videoId } from "../core/making.js";
 import { inExtension, kept, Problem } from "../core/keep.js";
 import * as maker from "../core/maker.js";
 import { look } from "../core/channels.js";
-import { button, choose, dialogNext, field, h, menu, note, openDialog, picture, saveFile, section, youTube } from "./parts.js";
+import { button, choose, dialogNext, field, h, link, menu, note, openDialog, picture, saveFile, section, youTube } from "./parts.js";
 import { addKey } from "./settings.js";
 import { lookUp } from "./tube.js";
 import { toSrt } from "../core/srt.js";
@@ -108,7 +108,7 @@ const begin = () => h("div.card.stack", h("b", "Three steps to your first subs")
     h("li", "Get a free Gemini key from Google. It takes a minute, and you pay nothing."),
     h("li", "Add it here. It stays in this browser."),
     h("li", inExtension ? "Open a video on YouTube and press the Glosscue button on it." : "Press Add a link and paste a YouTube link.")),
-  h("div.row.end", button("Add your key", addKey, "strong")));
+  h("div.row.end", link("Guide with pictures", app.GUIDE, "button plain"), button("Add your key", addKey, "strong")));
 
 export function videosPage() {
   const { videos, hasKey, channels } = app.state;
@@ -129,6 +129,6 @@ export function videosPage() {
     (hasKey || ready.length > 0) && section("Ready", "", ready.length ? h("div.grid", ready.map(readyCard)) : h("p.small", "No subs yet. Press Add a link to begin.")),
     skipped.length > 0 && section("Skipped", "", h("div.card.list", skipped.map(video => h("div", h("p.title", nameOf(video)), h("span.own", dots(video)))))),
     !inExtension && h("div.card.stack", h("b", "Subs on top of YouTube, and live subs"), h("p.small", "The free Chrome extension puts the subs on the video itself, and translates lives while you watch."),
-      h("div.row", h("a", { href: app.REPOSITORY + "#try-it-in-3-minutes", target: "_blank", rel: "noopener" }, "How to add the extension"))),
+      h("div.row", h("a", { href: app.GUIDE, target: "_blank", rel: "noopener" }, "How to add the extension"))),
   ];
 }

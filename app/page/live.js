@@ -8,7 +8,7 @@ export function livePage() {
   const steps = h("ol.steps", h("li", "Open a live, or any video, on YouTube."), h("li", "Press the Glosscue button in the corner of the video."), h("li", "Choose the language that people speak, and press Start."));
   if (!inExtension) return [h("h1", "Live"),
     h("div.card.stack", h("b", "Live subs need the extension"), h("p.small", "A website can't hear a YouTube video. The free Chrome extension can, and it translates while you watch."),
-      h("div", h("a", { href: app.REPOSITORY + "#try-it-in-3-minutes", target: "_blank", rel: "noopener" }, "How to add the extension")))];
+      h("div", h("a", { href: app.GUIDE, target: "_blank", rel: "noopener" }, "How to add the extension")))];
   return [
     h("div.top", h("h1", "Live"), button("Open a link", () => openDialog("Open a live", field("YouTube link", "link", { type: "url" }), "Open", form => {
       const id = videoId(form.link.value);

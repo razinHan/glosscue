@@ -36,11 +36,10 @@ class DemoTest : Phone() {
         Thread.sleep(1500)
     }
 
-    @Test(timeout = 600_000) fun film() {
-        SubsService.watchedApp = video
-        android.service.notification.NotificationListenerService.requestRebind(listener(context))
-        Library.changePack(context) { it.copy(name = "Three disasters", about = "A cook who burns everything, a camping leader who can't put up a tent, and a captain who only catches boots.",
-            names = listOf(Word("Chef Quemado", "Chef Burnt"), Word("Tía Cucharón", "Auntie Ladle"), Word("허당 대장", "Captain Clumsy"), Word("長靴さん", "Mr. Boot"))) }
+    private fun words() = Library.changePack(context) { it.copy(name = "Three disasters", about = "A cook who burns everything, a camping leader who can't put up a tent, and a captain who only catches boots.",
+        names = listOf(Word("Chef Quemado", "Chef Burnt"), Word("Tía Cucharón", "Auntie Ladle"), Word("허당 대장", "Captain Clumsy"), Word("長靴さん", "Mr. Boot"))) }
+
+    private fun pretendGoogle() {
         Net.fake = { url, body ->
             when {
                 "oembed" in url -> 200 to """{"title":"대충 캠핑 1화","author_name":"Three disasters"}"""
@@ -49,6 +48,64 @@ class DemoTest : Phone() {
                 else -> { Thread.sleep(2500); answer(LINES.toString()) }
             }
         }
+    }
+
+    /** The pictures of docs/guide.md, from the first start to the first subs. */
+    @Test(timeout = 300_000) fun guide() {
+        GeminiKey.forget(context)
+        val service = "${context.packageName}/${SubsService::class.java.name}"
+        shell("cmd notification disallow_listener $service")
+        shell("appops set ${context.packageName} SYSTEM_ALERT_WINDOW deny")
+        pretendGoogle()
+        fun shot(name: String) { phone.waitForIdle(); Thread.sleep(1500); picture("guide-$name") }
+        open()
+        appears("Add your free Gemini key", 20)
+        shot("setup")
+        tap("Add the key")
+        type(0, "a-key-from-google")
+        begins("I am 18 or older").click()
+        shot("key")
+        phone.pressBack()
+        gone("Your Gemini key")
+        phone.findObjects(androidx.test.uiautomator.By.text("Allow"))[0].click()
+        shot("position")
+        phone.pressBack()
+        appears("Add your free Gemini key")
+        phone.findObjects(androidx.test.uiautomator.By.text("Allow"))[1].click()
+        shot("overlay")
+        GeminiKey.save(context, "test")
+        shell("appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
+        shell("cmd notification allow_listener $service")
+
+        SubsService.watchedApp = video
+        android.service.notification.NotificationListenerService.requestRebind(listener(context))
+        words()
+        watch(2600)
+        find(androidx.test.uiautomator.By.text("Share"), 30)
+        until(20, "the length") { Watched.find("대충 캠핑 1화") != null }
+        shot("share")
+        tap("Share")
+        begins("Needs about 1 Gemini request")
+        shot("make")
+        tap("Make subs")
+        until(20, "ready") { Library.videos.firstOrNull()?.status == "ready" }
+        watch(6000, SLOW)
+        begins("Captain Clumsy", 20)
+        shot("subs")
+        open()
+        appears("Casual Camping, episode 1")
+        shot("videos")
+        tab("Context")
+        shot("context")
+        tab("Live")
+        shot("live")
+    }
+
+    @Test(timeout = 600_000) fun film() {
+        SubsService.watchedApp = video
+        android.service.notification.NotificationListenerService.requestRebind(listener(context))
+        words()
+        pretendGoogle()
         watch(2600)
         find(androidx.test.uiautomator.By.text("Share"), 30)
         until(20, "the length") { Watched.find("대충 캠핑 1화") != null }

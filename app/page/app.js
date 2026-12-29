@@ -9,6 +9,7 @@ import { targetLanguage } from "../languages/index.js";
 
 export const app = {
   REPOSITORY: "https://github.com/razinHan/glosscue",
+  GUIDE: "https://github.com/razinHan/glosscue/blob/main/docs/guide.md",
   state: null,
   /** A style that is being saved, so an older one that was just read can't bring itself back. */
   saving: null,

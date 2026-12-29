@@ -13,7 +13,8 @@ for name in $(adb shell ls /data/local/tmp/ | tr -d '\r' | grep -E 'png|mp4'); d
 command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) > /dev/null 2>&1
 for file in pictures/*.png; do
   echo "PICTURE $(basename "$file" .png)"
-  ffmpeg -v error -i "$file" -vf scale=360:-2 -q:v 6 -f mjpeg - < /dev/null | base64 -w 4000 | sed 's/^/DATA /'
+  width=360; case "$file" in *guide-*) width=720 ;; esac
+  ffmpeg -v error -i "$file" -vf scale=$width:-2 -q:v 4 -f mjpeg - < /dev/null | base64 -w 4000 | sed 's/^/DATA /'
 done
 for file in pictures/*.mp4; do
   [ -f "$file" ] || continue

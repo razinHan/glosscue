@@ -116,7 +116,8 @@ fun SettingsScreen(work: Work, onStyle: () -> Unit, onChange: () -> Unit) {
             SettingRow("Delete everything", "") { delete = true }
         }
         Card {
-            SettingRow("Source code and help", "GitHub", first = true) { web(REPOSITORY) }
+            SettingRow("Guide with pictures", "", first = true) { web(GUIDE) }
+            SettingRow("Source code", "GitHub") { web(REPOSITORY) }
             SettingRow("Report a security problem", "") { web("$REPOSITORY/blob/main/SECURITY.md") }
             SettingRow("Version", version(context)) { web("$REPOSITORY/releases") }
         }
@@ -137,6 +138,7 @@ fun SettingsScreen(work: Work, onStyle: () -> Unit, onChange: () -> Unit) {
 }
 
 private const val REPOSITORY = "https://github.com/razinHan/glosscue"
+private const val GUIDE = "$REPOSITORY/blob/main/docs/guide.md#on-an-android-phone"
 
 private fun version(context: Context) = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
 
@@ -167,6 +169,7 @@ fun SetupScreen(allowed: Allowed, onChange: () -> Unit) {
         Step(3, "Show subs over YouTube", "Android calls this display over other apps.", allowed.overlay) {
             QuietButton("Allow") { context.open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, context.packageUri())) }
         }
+        TextButton({ context.open(Intent(Intent.ACTION_VIEW, Uri.parse(GUIDE))) }) { Text("Guide with pictures") }
     }
     if (key) KeyDialog({ key = false }) { onChange() }
 }
