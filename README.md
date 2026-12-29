@@ -6,7 +6,7 @@
 
 ![The extension at work: a word in the context, making subs, and subs on a video](docs/showcase.gif)
 
-*The real extension on a cartoon that was drawn for this page. The example subs were written by hand, so this shows how the app works and not how good the AI is. Measured results are next on the list.*
+*The real extension on a cartoon that was made for this page. Every line is Gemini's real answer, saved and played back. [Watch the cartoon on YouTube](https://youtu.be/EABcRUUjZ-Y).*
 
 Many subtitle tools translate word by word and get every name wrong. Glosscue does four things differently:
 
@@ -15,7 +15,26 @@ Many subtitle tools translate word by word and get every name wrong. Glosscue do
 3. **Whole sentences in live subs.** It waits until a sentence is finished, so you don't read broken pieces.
 4. **Your own AI key.** It uses your free Gemini key. There is no Glosscue server, no account and nothing to pay.
 
-It has a Chrome extension, which shows the subs on YouTube itself, and a website, which shows a video with its subs underneath.
+It has a Chrome extension, which shows the subs on YouTube itself, and a [website](https://glosscue.nhanrazin.workers.dev), which shows a video with its subs underneath. An Android app is being tested.
+
+## Does the context help? A first look
+
+One 85-second cartoon in Spanish, Korean and Japanese, once without a context and once with five nicknames in it:
+
+| Said in the video | Wanted | Without context | With context |
+|---|---|---|---|
+| ¿Tú has cocinado alguna vez, **Chef Quemado**? | Chef Burnt | burnt chef | **Chef Burnt** |
+| ¡Oye, **Quemado**, el humo! | Burnt | "Hey, what did I burn? The smoke." (wrong) | "Hey, what's all that smoke?" (name missing) |
+| La **Tía Cucharón** se va a enfadar | Auntie Ladle | Aunt Ladle | **Auntie Ladle** |
+| **허당 대장**님, 설명서 거꾸로 들고 있는데요? | Captain Clumsy | Clumsy Captain | **Captain Clumsy** |
+| また**長靴さん**だね | Mr. Boot | **Mr. Boot** | **Mr. Boot** |
+
+The wanted name came out **1 time in 5 without the context and 4 times in 5 with it**. Other things that this clip showed:
+
+- Without the context, some lines of two people were put into one long line. With it, they were not. One try can't prove that the context is the reason.
+- Both times, two small comic captions (당황 and 털썩) were missed, and spoken lines began about 0.8 seconds early.
+
+This is one clip and one run each, so it shows what can happen and not how often. A larger test is next on the list. The clip was drawn and voiced with AI. The answers and the nicknames are in [`docs/demo`](docs/demo).
 
 ## Try it in 3 minutes
 
@@ -39,7 +58,8 @@ The subs come in parts of 6 minutes, and you can start watching when the first p
 | Live subs, Korean | works |
 | Live subs, Japanese, Malay, Spanish and others | beta, see below |
 | Context, packs as files, fixing lines, styles, following channels, saving subs as .srt | works |
-| Android app, sharing between devices, AI on your own computer | planned |
+| Android app: the same, on top of the YouTube app, and live subs over other apps | written and tested on an emulator, not released yet |
+| Sharing between devices, AI on your own computer | planned |
 
 **Beta** is only about lives, and only about where a sentence is cut. A language loses the word when 10 minutes of real live speech were checked and at least 9 of 10 lines are whole sentences.
 
@@ -66,6 +86,7 @@ flowchart LR
 - **Videos.** Gemini opens the public YouTube link itself, so nothing is downloaded. It gets the instructions, your context and one part of the video, and returns lines with times. `core/making.js` repairs wrong times, joins the parts, and shows words that are both spoken and printed only once.
 - **Lives.** The extension listens to the player and sends the sound to Gemini's live speech recognition. `core/phrases.js` decides when a sentence is finished, with rules for each language. Then a small, fast model translates it with your context.
 - **One page, two homes.** The website and the extension use the same files in `app/`. There is no framework and no build step, so the code you read is the code that runs.
+- **The Android app** in `android/` is written in Kotlin, with its own code for the same work. `tools/make-shared-cases.mjs` writes down what the browser code answers for hundreds of invented examples, and the Android tests must give exactly the same answers. The app follows the video's position through Android's media controls. Android calls that notification access, but the app switches off every kind of notification for itself, so it never receives one.
 
 ### Adding a language
 
@@ -81,14 +102,16 @@ npm test                          # the logic, in a second
 npx playwright install chromium
 npm run test:browser              # website and extension in a real Chrome, with a stand-in for YouTube and Google
 npm run website                   # the website, in dist/website
-node tools/make-showcase.mjs      # the moving picture above, after npm run website (needs ffmpeg)
+npm run android-files             # after a change in app/core: the styles and the shared test cases of the Android app
 ```
+
+GitHub builds the Android app and tests it on an emulator. To do it yourself, you need JDK 17 and Gradle 8.11: `cd android && gradle testReleaseUnitTest assembleRelease`.
 
 The browser tests need no key and no internet. They also attack the app: a context pack that gives the AI orders, code inside names, a website that shows Glosscue inside itself, and a YouTube page that tries to see your key.
 
 ## Privacy and safety
 
-- Your key, subs and words stay in your browser. The key is only sent to Google.
+- Your key, subs and words stay in your browser, or on your phone. The key is only sent to Google.
 - With a free key, Google may use what you send to improve its products, and people may read it. For lives, that includes the sound of the video. See [Google's terms](https://ai.google.dev/gemini-api/terms).
 - How Glosscue is protected, and how to report a problem: [SECURITY.md](SECURITY.md).
 

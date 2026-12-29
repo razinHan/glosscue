@@ -18,6 +18,8 @@ Only the newest version is supported.
 | A context pack from a stranger holds code | Text is only ever shown as text. Size, form, length and hidden signs are checked | `pack.test.mjs`, `website.test.mjs` |
 | A pack or a video tells the AI to do something else | The words are sent as marked data. The answer must have the form of subtitle lines, and is only shown as text. **What is left:** a bad pack can still make subs wrong, so you see all its words before you add it | `pack.test.mjs` |
 | An odd video or channel id reaches another address | Every id is checked before it is used | `making.test.mjs`, `channels.test.mjs` |
+| Another Android app wants your key | It is locked with a secret that Android itself keeps, and backups are off | `PhoneTest.kt` |
+| Somebody offers a false Android app | Real ones are signed with the maintainer's own key. The build tools never see it, because the signature is put on afterwards | `tools/sign-android.sh` |
 | A build tool is swapped | Fixed versions for packages, fixed commits for GitHub actions | `.github/workflows` |
 | A key is committed by mistake | `tools/check-secrets.mjs` looks through all files and the whole history on every push | `check.yml` |
 

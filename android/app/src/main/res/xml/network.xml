@@ -1,0 +1,4 @@
+<!-- Everything is encrypted. Only the automated tests talk to a pretend server inside the phone itself. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true"><domain includeSubdomains="false">localhost</domain></domain-config>
+</network-security-config>

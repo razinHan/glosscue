@@ -10,7 +10,8 @@
     "test:browser": "npm run website && node --test --test-concurrency=1 tests/browser/*.test.mjs",
     "icons": "node tools/make-icons.mjs",
     "website": "node tools/build-website.mjs",
-    "zip": "node tools/zip-extension.mjs"
+    "zip": "node tools/zip-extension.mjs",
+    "android-files": "node tools/style-to-kotlin.mjs && node tools/make-shared-cases.mjs"
   },
   "devDependencies": {
     "playwright": "1.63.0",

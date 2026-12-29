@@ -1,0 +1,135 @@
+1
+00:00:00,000 --> 00:00:01,000
+{\an8}Kitchen Disaster
+
+2
+00:00:01,000 --> 00:00:02,000
+{\an8}Chapter 1
+
+3
+00:00:02,000 --> 00:00:04,500
+Today we're cooking restaurant-style instant noodles.
+
+4
+00:00:05,500 --> 00:00:07,500
+Have you ever cooked before, Chef Burnt?
+
+5
+00:00:08,000 --> 00:00:10,500
+Don't worry, I got this.
+
+6
+00:00:10,500 --> 00:00:11,500
+{\an8}Confidence: 200%
+
+7
+00:00:12,000 --> 00:00:13,500
+{\an8}10 minutes later...
+
+8
+00:00:14,000 --> 00:00:15,500
+Hey, what's all that smoke?
+
+9
+00:00:16,000 --> 00:00:18,500
+Oh no, Auntie Ladle is going to be mad.
+
+10
+00:00:19,000 --> 00:00:22,500
+If we add egg, soy sauce, and a little chili...
+
+11
+00:00:23,000 --> 00:00:25,500
+maybe no one will notice.
+
+12
+00:00:26,500 --> 00:00:27,500
+I already noticed.
+
+13
+00:00:30,000 --> 00:00:31,500
+{\an8}The End
+
+14
+00:00:31,500 --> 00:00:32,500
+{\an8}Should we order pizza?
+
+15
+00:00:32,500 --> 00:00:34,000
+{\an8}Casual Camping Episode 1
+
+16
+00:00:35,000 --> 00:00:36,000
+Alright, putting up the tent takes just 5 minutes.
+
+17
+00:00:37,000 --> 00:00:38,000
+{\an8}Bursting with confidence!
+
+18
+00:00:38,500 --> 00:00:40,500
+Captain Clumsy, you're holding the manual upside down, you know?
+
+19
+00:00:41,500 --> 00:00:43,000
+This is how you read it. Trust me.
+
+20
+00:00:44,000 --> 00:00:45,000
+{\an8}3 hours later
+
+21
+00:00:47,000 --> 00:00:48,000
+Why is the tent lying down?
+
+22
+00:00:49,000 --> 00:00:50,000
+{\an8}"The tent is tired too"
+
+23
+00:00:52,000 --> 00:00:54,000
+Then today, the sky is our blanket.
+
+24
+00:00:55,500 --> 00:00:57,000
+{\an8}Today's accommodation: 5 stars
+
+25
+00:00:58,000 --> 00:00:59,500
+{\an8}To be continued
+
+26
+00:01:00,000 --> 00:01:02,000
+{\an8}Two on the Sea Episode 1
+
+27
+00:01:03,000 --> 00:01:05,000
+Captain, what are we catching today?
+
+28
+00:01:05,500 --> 00:01:08,500
+A big one. My intuition is 100% accurate.
+
+29
+00:01:09,000 --> 00:01:10,500
+{\an8}Accuracy 0%
+
+30
+00:01:11,500 --> 00:01:12,500
+{\an8}5 hours later
+
+31
+00:01:13,500 --> 00:01:15,500
+It's here, it's here!
+
+32
+00:01:16,500 --> 00:01:18,000
+It's Mr. Boot again.
+
+33
+00:01:18,500 --> 00:01:20,500
+Now we have a matching pair.
+
+34
+00:01:21,000 --> 00:01:22,000
+{\an8}The End
