@@ -81,7 +81,7 @@ npm test                          # the logic, in a second
 npx playwright install chromium
 npm run test:browser              # website and extension in a real Chrome, with a stand-in for YouTube and Google
 npm run website                   # the website, in dist/website
-node tools/make-showcase.mjs      # the moving picture above (needs ffmpeg)
+node tools/make-showcase.mjs      # the moving picture above, after npm run website (needs ffmpeg)
 ```
 
 The browser tests need no key and no internet. They also attack the app: a context pack that gives the AI orders, code inside names, a website that shows Glosscue inside itself, and a YouTube page that tries to see your key.

@@ -1,5 +1,5 @@
 // Records the moving picture of the README: the real extension, on a cartoon that was drawn for it.
-// YouTube and Gemini are stand-ins, so the subs are written here and not made by the AI. Needs ffmpeg. Run: node tools/make-showcase.mjs
+// YouTube and Gemini are stand-ins, so the subs are written here and not made by the AI. Needs ffmpeg. Run: npm run website && node tools/make-showcase.mjs
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";

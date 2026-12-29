@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { chromium } from "playwright";
 import { WebSocketServer } from "ws";
-import { HEADERS } from "../../tools/build-website.mjs";
+import { HEADERS } from "../../tools/headers.mjs";
 
 export const VIDEO = "aqz-KE-bpKQ", LONG = "bbbbbbbbbbb", LIVE = "ccccccccccc", CHANNEL = "UCtestkitchentestkitchen";
 export const KEY = "test-key-that-is-not-real";

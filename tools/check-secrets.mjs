@@ -8,7 +8,7 @@ const KINDS = {
   "GitHub token": /\bgh[pousr]_\w{30,}|\bgithub_pat_\w{30,}/,
   "private key": /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/,
   "sign-in token": /\beyJ[\w-]{20,}\.[\w-]{20,}\.[\w-]{20,}/,
-  "email address": /[\w.+-]+@(?!users\.noreply\.github\.com|example\.com)[\w-]+\.(?:com|net|org|edu|my|dev|io|co)\b/,
+  "email address": /[\w.+-]+@(?!users\.noreply\.github\.com|github\.com|example\.com)[\w-]+\.(?:com|net|org|edu|my|dev|io|co)\b/,
 };
 // Files that other people wrote, with their own addresses in them.
 const THEIRS = ["LICENSE", "app/fonts/LICENSES.txt", "package-lock.json"];

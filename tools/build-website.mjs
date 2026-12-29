@@ -1,19 +1,7 @@
 // Puts the website into dist/website: the same page as in the extension, without the parts that only an extension can use.
 // _headers is read by the host. It is stricter than what a page can say about itself. Run: npm run website
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
-
-const POLICY = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self' https://i.ytimg.com", "font-src 'self'",
-  "connect-src 'self' https://generativelanguage.googleapis.com", "frame-src https://www.youtube-nocookie.com",
-  "frame-ancestors 'none'", "form-action 'none'", "base-uri 'none'"].join("; ");
-export const HEADERS = {
-  "Content-Security-Policy": POLICY,
-  "X-Frame-Options": "DENY",
-  "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
-  "Cross-Origin-Opener-Policy": "same-origin",
-  "Strict-Transport-Security": "max-age=31536000",
-};
+import { HEADERS } from "./headers.mjs";
 
 const target = "dist/website";
 await rm(target, { recursive: true, force: true });

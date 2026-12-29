@@ -7,7 +7,7 @@
   "description": "English subs for videos and lives that have none. Give it the names and inside jokes, and it uses them.",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node --test tests/browser/*.test.mjs",
+    "test:browser": "npm run website && node --test --test-concurrency=1 tests/browser/*.test.mjs",
     "icons": "node tools/make-icons.mjs",
     "website": "node tools/build-website.mjs",
     "zip": "node tools/zip-extension.mjs"
