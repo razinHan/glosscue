@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glosscue</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><img src="icons/logo.svg" alt="">Glosscue <button class="plain" id="open">Open</button></header>
+<div class="card">
+  <p id="video">Looking for subs</p>
+  <button id="make" hidden>Make subs</button>
+  <button id="key" hidden>Add your Gemini key</button>
+</div>
+<div class="card">
+  <div class="row"><label for="show">Show subs on YouTube</label><input id="show" class="switch" type="checkbox" role="switch" checked></div>
+  <div class="row"><label for="size">Size</label><select id="size"></select></div>
+  <p class="small">Drag a line on the video to move it.</p>
+  <div class="row"><button class="plain" id="places">Usual places</button><button class="plain" id="style">Change style</button></div>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

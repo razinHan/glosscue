@@ -1,0 +1,20 @@
+:root { color-scheme: light dark; --bg: #f0f5f4; --card: #fff; --text: #12201e; --soft: #4d5f5c; --edge: #758b87; --track: #d3e0de; --main: #0b5d57; --on-main: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111817; --card: #1e2827; --text: #eff4f3; --soft: #aebcb9; --edge: #617773; --track: #2b3836; --main: #5fd6c4; --on-main: #0c1f1d; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; width: 320px; padding: 16px; background: var(--bg); color: var(--text); font: 15px/1.45 "Segoe UI", Roboto, system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px; }
+header { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+header img { width: 28px; height: 28px; }
+header button { margin-left: auto; }
+.card { background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+p { margin: 0; }
+.small { font-size: 13px; color: var(--soft); }
+button { min-height: 40px; padding: 6px 16px; font: inherit; font-weight: 600; border-radius: 99px; border: 1px solid var(--main); background: var(--main); color: var(--on-main); cursor: pointer; }
+button.plain { background: none; border-color: transparent; color: var(--main); padding: 6px 8px; white-space: nowrap; }
+select { min-height: 40px; padding: 6px 10px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--edge); border-radius: 10px; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+.switch { appearance: none; flex: none; width: 48px; height: 30px; margin: 0; border-radius: 99px; background: var(--track); position: relative; cursor: pointer; }
+.switch::after { content: ""; position: absolute; left: 6px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--soft); transition: left .12s; }
+.switch:checked { background: var(--main); }
+.switch:checked::after { left: 24px; background: var(--on-main); }

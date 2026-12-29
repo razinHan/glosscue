@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Glosscue",
+  "version": "0.1.0",
+  "description": "English subs on YouTube videos and lives that have none. Give it the names and inside jokes, and it uses them.",
+  "minimum_chrome_version": "123",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Glosscue" },
+  "options_ui": { "page": "index.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["unlimitedStorage", "activeTab", "offscreen"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*", "https://www.youtube.com/*"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; font-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://www.youtube.com/feeds/; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["youtube/listen.js", "youtube/overlay.js", "youtube/button.js"],
+      "css": ["youtube/overlay.css"]
+    },
+    { "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"], "js": ["youtube/player.js"], "world": "MAIN" }
+  ]
+}
