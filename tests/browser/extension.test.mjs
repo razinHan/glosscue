@@ -124,7 +124,6 @@ test("YouTube's page never sees the key, and nothing went to an unknown place", 
     const heard = await one.evaluate(() => JSON.stringify(window.heard) + document.documentElement.outerHTML + JSON.stringify({ ...localStorage }));
     assert.ok(!heard.includes(KEY));
   }
-  const unknown = world.asked.map(a => a.path).filter(path => path.startsWith("UNKNOWN") && !/ (accounts|update|clients\d?|safebrowsing\w*|optimizationguide-pa)\.google(apis)?\.com/.test(path)); // Chrome itself asks those
-  assert.deepEqual(unknown, []);
+  assert.deepEqual(world.strangers(), []);
   assert.deepEqual(page.problems.filter(p => !p.includes("503")), []); // the feed was away on purpose
 });

@@ -5,10 +5,10 @@ import { h } from "./parts.js";
 import { app } from "./app.js";
 
 export async function setStyle(changes) {
-  app.state.style = styles.readStyle({ ...app.style(), ...changes });
-  dressPage();
+  const mine = app.saving = app.state.style = styles.readStyle({ ...app.style(), ...changes });
+  await kept.set("style", mine); // first saved, then shown, so what you see is what is kept
+  if (app.saving === mine) app.saving = null;
   app.draw(true);
-  await kept.set("style", app.state.style);
   app.changed(); // open YouTube pages change at once
 }
 

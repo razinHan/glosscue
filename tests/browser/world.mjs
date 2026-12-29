@@ -128,5 +128,7 @@ export async function makeWorld({ scene = null } = {}) {
     return { context, page: async name => { const page = await context.newPage(); page.problems = []; page.on("pageerror", e => page.problems.push(String(e))); page.on("console", m => m.type() === "error" && page.problems.push(m.text())); await page.goto(name.startsWith("https:") ? name : `chrome-extension://${id}/${name}`); return page; },
       close: async () => { await context.close(); await rm(profile, { recursive: true, force: true }); } };
   }
-  return { asked, google, browser, close: async () => { server.closeAllConnections(); server.close(); await rm(folder, { recursive: true, force: true }); } };
+  /** Places outside this world that somebody tried to reach. Chrome asks a few of Google's by itself. */
+  const strangers = () => asked.map(a => a.path).filter(path => path.startsWith("UNKNOWN") && !/^UNKNOWN [\w.-]+\.(google|googleapis|gvt1|gstatic)\.com\//.test(path));
+  return { asked, google, browser, strangers, close: async () => { server.closeAllConnections(); server.close(); await rm(folder, { recursive: true, force: true }); } };
 }

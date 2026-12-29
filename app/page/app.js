@@ -10,6 +10,8 @@ import { targetLanguage } from "../languages/index.js";
 export const app = {
   REPOSITORY: "https://github.com/razinHan/glosscue",
   state: null,
+  /** A style that is being saved, so an older one that was just read can't bring itself back. */
+  saving: null,
   /** Replaced by main.js. */
   draw() {}, work() {}, changed() {},
 
@@ -17,7 +19,7 @@ export const app = {
     // "myKey" only tells whether there is a key. The key itself never becomes part of the page.
     const [list, pack, key, requests, follows, style, titles, sort, target, spoken] = await Promise.all([videos(), kept.get("pack", EMPTY_PACK), myKey(), requestsToday(),
       channels(), kept.get("style"), kept.get("titles", true), kept.get("sort"), kept.get("target", "en"), kept.get("spoken", "ko")]);
-    this.state = { videos: list, pack, hasKey: !!key, requests, channels: follows, style: readStyle(style), titles, sort, target, spoken };
+    this.state = { videos: list, pack, hasKey: !!key, requests, channels: follows, style: this.saving ?? readStyle(style), titles, sort, target, spoken };
   },
   async refresh() {
     await app.load();
